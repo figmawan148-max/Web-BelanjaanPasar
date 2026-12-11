@@ -24,7 +24,7 @@
 <script setup>
 const items = [
   { icon: '/icons/icon-trust-1.svg', title: 'Ayam Potong Segar', desc: 'Disiapkan untuk kebutuhan masak harian.' },
-  { icon: '/icons/icon-trust-2.svg', title: 'Pilihan Produk', desc: 'Ayam broiler, kampung, dan aneka unggas.' },
+  { icon: '/icons/icon-trust-2.svg', title: 'Katalog Lengkap', desc: 'Jelajahi produk pasar dalam satu aplikasi.' },
   { icon: '/icons/icon-trust-3.svg', title: 'Layanan Fleksibel', desc: 'Potongan sesuai kebutuhan pelanggan.' },
   { icon: '/icons/icon-trust-4.svg', title: 'Praktis Memesan', desc: 'Konfirmasi langsung dengan toko.' },
 ]

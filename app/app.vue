@@ -10,7 +10,7 @@
     <TheHowToOrder />
     <ThePromo />
     <TheAbout />
-    <TheTestimonials />
+    <TheFaq />
     <TheContact />
     <TheFooter />
   </div>

@@ -1,6 +1,6 @@
 <template>
-  <section class="bg-[#E6F8ED] px-6 py-24 md:px-14">
-    <div class="mx-auto max-w-[1320px]">
+  <section v-if="false" class="bg-[#E6F8ED] px-6 py-24 md:px-14">
+    <div  class="mx-auto max-w-[1320px]">
       <!-- Header -->
       <div v-reveal class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
@@ -17,57 +17,170 @@
         </p>
       </div>
 
-      <!-- Kartu testimoni -->
-      <div class="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-[8px] bg-[#2B1F14]/10 md:grid-cols-3">
-        <div
-          v-for="(card, index) in cards"
-          :key="card.letter"
-          v-reveal="index * 100"
-          class="group flex flex-col gap-7 bg-white p-9 transition-colors duration-300 hover:bg-white"
-        >
-          <div class="flex items-center justify-between">
-            <span class="font-['Plus_Jakarta_Sans'] text-5xl italic leading-none text-[#1F6B3A]/25">&rdquo;</span>
-            <div class="flex gap-[3px]">
-              <img v-for="n in 5" :key="n" src="/icons/icon-star.svg" alt="" class="h-4 w-4" />
+      <!-- Panel testimoni interaktif -->
+      <div
+        v-reveal="100"
+        class="relative mt-14 overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-30px_rgba(43,31,20,0.25)]"
+        @mouseenter="pause"
+        @mouseleave="resume"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto]">
+          <!-- Kartu testimoni besar (featured) -->
+          <div class="relative min-h-[320px] p-9 md:p-14">
+            <span class="pointer-events-none absolute left-6 top-4 font-['Plus_Jakarta_Sans'] text-[110px] italic leading-none text-[#1F6B3A]/[0.07] md:text-[150px]">
+              &rdquo;
+            </span>
+
+            <Transition name="testimonial-fade" mode="out-in">
+              <div :key="active" class="relative flex h-full flex-col">
+                <div class="flex items-center gap-1">
+                  <img v-for="n in 5" :key="n" src="/icons/icon-star.svg" alt="" class="h-5 w-5" />
+                </div>
+
+                <p class="mt-6 max-w-[620px] font-['Plus_Jakarta_Sans'] text-xl leading-relaxed text-[#2B1F14] md:text-[26px]">
+                  {{ testimonials[active].quote }}
+                </p>
+
+                <div class="mt-8 flex items-center gap-4">
+                  <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#1F6B3A]/30 font-['Fraunces'] text-2xl italic text-[#1F6B3A]">
+                    {{ testimonials[active].letter }}
+                  </span>
+                  <div>
+                    <p class="text-[16px] font-semibold text-[#20160D]">Pelanggan</p>
+                    <p class="text-[13px] uppercase tracking-[0.5px] text-[#A67C3D]">{{ testimonials[active].badgeLabel }}</p>
+                  </div>
+                </div>
+              </div>
+            </Transition>
+
+            <!-- Panah navigasi -->
+            <div class="mt-10 flex items-center gap-3 lg:hidden">
+              <button type="button" aria-label="Sebelumnya" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#2B1F14]/20 text-[#20160D] transition-colors duration-300 hover:border-[#1F6B3A] hover:bg-[#1F6B3A] hover:text-white" @click="goTo(active - 1)">
+                <img src="/icons/icon-chevron.svg" alt="" class="h-4 w-4" />
+              </button>
+              <button type="button" aria-label="Selanjutnya" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#2B1F14]/20 text-[#20160D] transition-colors duration-300 hover:border-[#1F6B3A] hover:bg-[#1F6B3A] hover:text-white" @click="goTo(active + 1)">
+                <img src="/icons/icon-chevron.svg" alt="" class="h-4 w-4 rotate-180" />
+              </button>
             </div>
           </div>
 
-          <p class="flex-1 text-[17px] leading-relaxed text-[#2B1F14]">
-            Tambahkan pengalaman pelanggan yang sudah diverifikasi dan disetujui untuk dipublikasikan.
-          </p>
+          <!-- Selector avatar vertikal (desktop) -->
+          <div class="hidden w-[260px] flex-col border-l border-[#2B1F14]/10 bg-[#FBF4E8]/60 lg:flex">
+            <button
+              v-for="(t, index) in testimonials"
+              :key="t.letter"
+              type="button"
+              class="group relative flex items-center gap-4 border-b border-[#2B1F14]/10 px-6 py-5 text-left transition-colors duration-300 last:border-b-0"
+              :class="index === active ? 'bg-white' : 'hover:bg-white/60'"
+              @click="goTo(index)"
+            >
+              <span
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 font-['Fraunces'] text-lg italic transition-colors duration-300"
+                :class="index === active ? 'border-[#1F6B3A] text-[#1F6B3A]' : 'border-[#2B1F14]/15 text-[#2B1F14]/40'"
+              >
+                {{ t.letter }}
+              </span>
+              <span class="flex flex-col">
+                <span class="text-[14px] font-semibold" :class="index === active ? 'text-[#20160D]' : 'text-[#2B1F14]/50'">Pelanggan</span>
+                <span class="text-[11.5px] uppercase tracking-[0.5px]" :class="index === active ? 'text-[#A67C3D]' : 'text-[#2B1F14]/35'">{{ t.badgeLabel }}</span>
+              </span>
 
-          <div class="flex items-center gap-4 border-t border-[#2B1F14]/10 pt-6">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#1F6B3A]/30 font-['Fraunces'] text-xl italic text-[#1F6B3A]">
-              {{ card.letter }}
-            </span>
-            <div>
-              <p class="text-[15px] font-semibold text-[#20160D]">Pelanggan</p>
-              <p class="text-[13px] uppercase tracking-[0.5px] text-[#A67C3D]">{{ card.badgeLabel }}</p>
-            </div>
+              <!-- Progress bar auto-advance -->
+              <span v-if="index === active" class="absolute bottom-0 left-0 h-[3px] w-full bg-[#2B1F14]/5">
+                <span :key="active" class="progress-fill block h-full bg-[#1F6B3A]"></span>
+              </span>
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Navigasi -->
-      <div v-reveal="250" class="mt-10 flex items-center justify-center gap-6">
-        <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#2B1F14]/20 text-[#20160D] transition-colors duration-300 hover:border-[#1F6B3A] hover:bg-white hover:text-white">
-          <img src="/icons/icon-chevron.svg" alt="Sebelumnya" class="h-4 w-4" />
-        </button>
-        <div class="flex items-center gap-2">
-          <span v-for="n in 7" :key="n" class="h-[5px] rounded-full transition-all duration-300" :class="n === 1 ? 'w-6 bg-[#1F6B3A]' : 'w-[5px] bg-[#2B1F14]/20'"></span>
+      <!-- Selector avatar horizontal (mobile) + panah desktop -->
+      <div class="mt-8 flex items-center justify-center gap-6">
+
+        <div class="flex items-center gap-3 lg:hidden">
+          <button
+            v-for="(t, index) in testimonials"
+            :key="t.letter"
+            type="button"
+            class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 font-['Fraunces'] text-sm italic transition-all duration-300"
+            :class="index === active ? 'scale-110 border-[#1F6B3A] text-[#1F6B3A]' : 'border-[#2B1F14]/15 text-[#2B1F14]/40'"
+            @click="goTo(index)"
+          >
+            {{ t.letter }}
+          </button>
         </div>
-        <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#2B1F14]/20 text-[#20160D] transition-colors duration-300 hover:border-[#1F6B3A] hover:bg-white hover:text-white">
-          <img src="/icons/icon-chevron.svg" alt="Selanjutnya" class="h-4 w-4 rotate-180" />
-        </button>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-const cards = [
-  { letter: 'A', badgeLabel: 'Pelanggan VIP' },
-  { letter: 'B', badgeLabel: 'Verified Purchase' },
-  { letter: 'C', badgeLabel: 'Mitra Kuliner Bisnis' },
+import { ref, onMounted, onUnmounted } from 'vue'
+
+const testimonials = [
+  { letter: 'A', badgeLabel: 'Pelanggan VIP', quote: 'Tambahkan pengalaman pelanggan yang sudah diverifikasi dan disetujui untuk dipublikasikan.' },
+  { letter: 'B', badgeLabel: 'Verified Purchase', quote: 'Tambahkan pengalaman pelanggan yang sudah diverifikasi dan disetujui untuk dipublikasikan.' },
+  { letter: 'C', badgeLabel: 'Mitra Kuliner Bisnis', quote: 'Tambahkan pengalaman pelanggan yang sudah diverifikasi dan disetujui untuk dipublikasikan.' },
+  { letter: 'D', badgeLabel: 'Pelanggan Setia', quote: 'Tambahkan pengalaman pelanggan yang sudah diverifikasi dan disetujui untuk dipublikasikan.' },
 ]
+
+const active = ref(0)
+const AUTO_MS = 6000
+let timer = null
+
+function next() {
+  active.value = (active.value + 1) % testimonials.length
+}
+
+function goTo(index) {
+  active.value = (index + testimonials.length) % testimonials.length
+  restart()
+}
+
+function start() {
+  timer = setInterval(next, AUTO_MS)
+}
+function stop() {
+  clearInterval(timer)
+}
+function restart() {
+  stop()
+  start()
+}
+function pause() {
+  stop()
+}
+function resume() {
+  start()
+}
+
+onMounted(start)
+onUnmounted(stop)
 </script>
+
+<style scoped>
+.testimonial-fade-enter-active,
+.testimonial-fade-leave-active {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.testimonial-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.testimonial-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.progress-fill {
+  animation: progress-grow 6s linear forwards;
+}
+@keyframes progress-grow {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+</style>

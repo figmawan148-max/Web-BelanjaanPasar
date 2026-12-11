@@ -24,13 +24,13 @@
 
 <script setup>
 const items = [
-  'Ayam Broiler',
-  'Ayam Kampung',
   'Aneka Unggas',
-  'Partingan Ayam',
+  'Aneka Partingan',
   'Jasa Potong',
-  'Kirim Toko',
+  'Antar ke Rumah',
+  'Ambil ke Toko',
   'Ngebelanjain',
+  'Katalog Produk',
 ]
 </script>
 

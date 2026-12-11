@@ -1,60 +1,106 @@
 <template>
-  <section id="keunggulan" class="relative overflow-hidden bg-[#0b1f14] px-5 py-20 md:px-10">
-    <!-- Dekorasi -->
-    <div class="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#1faf38]/15 blur-[130px]"></div>
-    <div class="pointer-events-none absolute -left-16 bottom-0 h-[320px] w-[320px] rounded-full bg-[#a9e6b6]/10 blur-[110px]"></div>
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] [background-size:26px_26px]"></div>
+  <section
+    id="keunggulan"
+    class="relative overflow-hidden bg-[#00250f] px-5 py-20 md:px-10 md:py-28"
+    style="
+      background-image:
+        radial-gradient(
+          ellipse at 88% 46%,
+          rgba(255, 176, 64, 0.22) 0%,
+          rgba(255, 176, 64, 0) 60%
+        ),
+        radial-gradient(
+          ellipse at 2% 100%,
+          rgba(31, 175, 56, 0.28) 0%,
+          rgba(31, 175, 56, 0) 60%
+        ),
+        linear-gradient(153deg, #00250f 0%, #003d1a 45%, #00652c 125%);
+    "
+  >
+    <div
+      class="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.97fr)_minmax(0,1fr)] lg:gap-x-16 xl:gap-x-[80px]"
+    >
+      <!-- =====================================
+           FOTO PENJUAL PASAR
+           ===================================== -->
+      <div v-reveal class="relative mx-auto w-full max-w-[580px] lg:mx-0">
+        <div
+          class="relative aspect-[580/1098] w-full overflow-hidden rounded-[20px] bg-[#003d1a] shadow-[0_2px_4px_rgba(19,27,46,0.05),0_28px_56px_-20px_rgba(19,27,46,0.28)]"
+        >
+          <!-- Background blur -->
+          <img
+            src="/images/feature-penjual-pasar.png"
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-[60px]"
+          />
 
-    <div class="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-[0.82fr_1fr] lg:gap-x-[100px]">
-      <!-- Foto + tag -->
-      <div v-reveal class="relative mx-auto w-full max-w-[460px] lg:mx-0">
-        <div class="relative overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#1faf38] to-[#00431a] p-[3px]">
-          <div class="group overflow-hidden rounded-[25px]">
-            <img
-              src="/images/feature-penjual-pasar.png"
-              alt="Penjual melayani pembeli di lapak pasar dengan timbangan"
-              class="aspect-[477/871] w-full bg-[#f2ece2] object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        </div>
-
-        <div class="absolute bottom-[8%] left-1/2 w-[85%] max-w-[300px] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#0e2518]/95 p-5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] backdrop-blur-md transition-transform duration-500 hover:-translate-y-1 md:left-[48%]">
-          <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[1.5px] text-[#a9e6b6]">
-            <span class="h-[6px] w-[6px] animate-pulse rounded-full bg-[#1faf38]"></span>
-            Tanpa Ribet
-          </p>
-          <p class="mt-3 max-w-[250px] text-[15px] font-semibold text-white">
-            Tanpa registrasi dan checkout rumit. Cukup kirim kebutuhan Anda lewat WhatsApp.
-          </p>
+          <!-- Main image -->
+          <img
+            src="/images/feature-penjual-pasar.png"
+            alt="Penjual dan pembeli sedang berbelanja sayuran di pasar tradisional"
+            class="relative z-10 h-full w-full object-cover object-center"
+          />
         </div>
       </div>
 
-      <!-- Teks + daftar bernomor -->
-      <div>
-        <p v-reveal class="mb-3 flex items-center gap-3 text-base font-bold uppercase text-[#a9e6b6]">
-          <img src="/icons/vector-line.svg" alt="" class="w-[31px]" />
-          Keunggulan Kami
-        </p>
-        <h2 v-reveal="100" class="font-['Plus_Jakarta_Sans'] text-3xl font-extrabold leading-[1.15] text-white md:text-[48px]">
-          Belanja lebih mudah,<br />
-          kebutuhan dapur<br />
-          <span class="font-semibold italic text-[#a9e6b6]">kebutuhan lebih terarah.</span>
-        </h2>
+      <!-- =====================================
+           HEADING + NUMBERED LIST
+           ===================================== -->
+      <div class="mx-auto flex w-full max-w-[600px] flex-col lg:mx-0">
+        <!-- Section Header -->
+        <div v-reveal>
+          <p
+            class="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[1.92px] text-[#A9E6B6]"
+          >
+            <span class="h-px w-8 bg-[#A9E6B6]/70"></span>
+            Keunggulan Kami
+          </p>
 
-        <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <h2
+            class="max-w-[480px] font-['Plus_Jakarta_Sans'] text-3xl font-extrabold leading-[1.08] tracking-[-1.4px] text-[#FAF9F5] md:text-[48px]"
+          >
+            Kenapa belanja di,
+            <span class="block font-semibold italic text-[#A9E6B6]">
+              belanjaan pasar?
+            </span>
+          </h2>
+        </div>
+
+        <!-- Numbered Advantages List -->
+        <div class="mt-8 flex flex-col md:mt-10">
           <div
             v-for="(item, index) in items"
             :key="item.number"
             v-reveal="index * 80"
-            class="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1faf38]/30 hover:bg-white/[0.08]"
+            class="flex items-center justify-between gap-5 border-t border-white/20 py-6 md:py-7"
+            :class="index === items.length - 1 ? 'border-b' : ''"
           >
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.06] text-base font-extrabold text-[#a9e6b6] transition-colors duration-300 group-hover:bg-[#1faf38] group-hover:text-[#0b1f14]">
+            <!-- Number Outline -->
+            <span
+              class="w-[58px] shrink-0 font-['Plus_Jakarta_Sans'] text-[42px] font-extrabold leading-none tracking-[-3px] text-[#00652c] [-webkit-text-stroke:3px_#1FAF38] [paint-order:stroke_fill] md:w-[64px] md:text-[52px]"
+              aria-hidden="true"
+            >
               {{ item.number }}
             </span>
-            <h3 class="mt-4 text-lg font-extrabold text-white">{{ item.title }}</h3>
-            <p class="mt-2 text-sm text-white/55">{{ item.desc }}</p>
+
+            <!-- Item Content -->
+            <div class="flex min-w-0 flex-1 flex-col">
+              <h3
+                class="font-['Plus_Jakarta_Sans'] text-base font-extrabold leading-snug tracking-[-0.3px] text-[#FAF9F5] md:text-[20px]"
+              >
+                {{ item.title }}
+              </h3>
+
+              <p
+                class="mt-2 text-[13px] leading-[1.65] text-[#FAF9F5]/80 md:text-[14px]"
+              >
+                {{ item.desc }}
+              </p>
+            </div>
           </div>
         </div>
+        <!-- End Numbered List -->
       </div>
     </div>
   </section>
@@ -62,9 +108,30 @@
 
 <script setup>
 const items = [
-  { number: '01', title: 'Fokus pada Kesegaran', desc: 'Produk disiapkan untuk memenuhi kebutuhan belanja harian Anda.' },
-  { number: '02', title: 'Pilihan Sesuai Kebutuhan', desc: 'Mulai dari ayam utuh hingga potongan bagian tertentu.' },
-  { number: '03', title: 'Untuk Rumah dan Usaha', desc: 'Mendukung kebutuhan rumah tangga maupun bisnis kuliner.' },
-  { number: '04', title: 'Layanan Lebih Praktis', desc: 'Lengkap dengan jasa potong, pengiriman toko, dan jastip belanja.' },
-]
+  {
+    number: "01",
+    title: "Produk Berkualitas Segar",
+    desc: "Setiap produk dipilih dengan cermat agar tetap segar dan berkualitas saat sampai di tanganmu.",
+  },
+  {
+    number: "02",
+    title: "Harga Asli dari Pedagang Pasar",
+    desc: "Belanja lebih hemat tanpa tawar menawar karena harga sudah pas dan diberi harga terbaik dengan kerja sama bersama pedagang.",
+  },
+  {
+    number: "03",
+    title: "Hemat Biaya",
+    desc: "Belanja jadi lebih hemat biaya karena tanpa perlu menunggu antrean di setiap pedagang dan tanpa bayar parkir.",
+  },
+  {
+    number: "04",
+    title: "Timbangan Pas",
+    desc: "Setiap pesanan ditimbang sesuai pesanan, jadi jumlah yang kamu terima sesuai dengan yang dibeli.",
+  },
+  {
+    number: "05",
+    title: "Pengantaran Cepat",
+    desc: "Pesanan diproses dan segera diantar ke alamat tujuan tanpa perlu repot datang ke pasar.",
+  },
+];
 </script>

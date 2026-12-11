@@ -1,7 +1,7 @@
 
 <template>
   <header
-    class="sticky top-4 z-50 w-full px-4 md:top-5 md:px-8"
+    class="fixed top-4 left-0 right-0 z-50 w-full px-4 md:top-5 md:px-8"
     @keydown.esc="closeMenu"
   >
     <!-- Main Navbar -->
@@ -111,7 +111,7 @@
           />
 
           <span class="hidden sm:inline">
-            Download Aplikasi Segera
+            AplikasI Segera Hadir
           </span>
         </a>
 
