@@ -327,8 +327,8 @@ const rupiah = (number) => {
               </h3>
 
               <p class="mt-3 max-w-[340px] text-[14.5px] text-[#131B2E]/65">
-                Tukarkan voucher promo di aplikasi Belanjaan Pasar sebelum
-                menyelesaikan pesanan.
+                Dapatkan poin untuk tukarkan voucher promonya di aplikasi
+                Belanjaan Pasar.
               </p>
 
               <a
@@ -350,21 +350,7 @@ const rupiah = (number) => {
                   />
                   <path d="M14 6v12" stroke-dasharray="2 2.5" />
                 </svg>
-
-                Tukar Voucher
-
-                <svg
-                  viewBox="0 0 24 24"
-                  class="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+                <span class="font-semibold">Tukar Voucher</span>
               </a>
             </div>
           </article>
@@ -414,8 +400,7 @@ const rupiah = (number) => {
               </h3>
 
               <p class="mt-2 text-[14px] text-[#FAF9F5]/80">
-                Ayam, daging, dan sayuran pilihan dengan harga spesial minggu
-                ini.
+                Beragam produk pilihan dengan harga spesial minggu. ini.
               </p>
             </div>
 
@@ -494,7 +479,7 @@ const rupiah = (number) => {
               </h3>
 
               <p class="mt-1.5 text-[14px] leading-relaxed text-white/85">
-                Titip daftar belanja, kami yang ke pasar.
+                Titip daftar belanja, kami pilihkan produk terbaik.
               </p>
 
               <a
@@ -555,18 +540,18 @@ const rupiah = (number) => {
 
             <div>
               <p
-                class="font-['Plus_Jakarta_Sans'] text-[44px] font-extrabold leading-none text-[#00652c]"
+                class="font-['Plus_Jakarta_Sans'] text-[32px] font-extrabold text-[#000000]"
               >
-                7 km
+                Jarak Maksimal
+
+                <span class="ml-1 text-[32px] font-extrabold text-[#00652c]/80"
+                  >7 km</span
+                >
               </p>
 
               <h3 class="mt-2 text-[16px] font-bold text-[#131B2E]">
                 Antar sampai rumah
               </h3>
-
-              <p class="mt-1 text-[13px] text-[#131B2E]/60">
-                Radius dari Pasar Alfa Indah.
-              </p>
             </div>
           </article>
         </div>

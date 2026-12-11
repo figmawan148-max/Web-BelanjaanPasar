@@ -458,7 +458,7 @@ const socials = [
       >
         <p>&copy; {{ year }} Belanjaan Pasar. Hak cipta dilindungi.</p>
 
-        <p>Pengantaran radius maks. 7 km dari Pasar Alfa Indah</p>
+        <p>By Pasar Develeopment</p>
       </div>
     </div>
   </footer>

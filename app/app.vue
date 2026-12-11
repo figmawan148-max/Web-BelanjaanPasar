@@ -3,7 +3,6 @@
     <TheNavbar />
     <TheHero />
     <TheMarquee />
-    <TheTrustStrip />
     <TheProducts />
     <TheFeatures />
     <TheServices />

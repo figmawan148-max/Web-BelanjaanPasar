@@ -39,19 +39,11 @@
           </h2>
         </div>
 
-        <div class="flex flex-col gap-[25px] md:max-w-[380px]">
-          <p class="text-base text-[#131B2E]/100">
-            Silahkan download belanjaan pasar, semua produk sudah tersedia di
-            aplikasi.
-          </p>
-
-          <p
-            class="rounded-xl border-l-[3px] border-[#1faf38] bg-white/[0.04] py-3 pl-4 text-[14px] text-[#131B2E]/80"
-          >
-            Harga mengikuti kondisi pasar dan dikonfirmasi langsung dari
-            pedagang.
-          </p>
-        </div>
+        <p
+          class="rounded-xl border-l-[3px] border-[#1faf38] bg-white/[0.04] py-3 pl-4 text-[14px] text-[#131B2E]/80"
+        >
+          Harga mengikuti kondisi pasar dan dikonfirmasi langsung dari pedagang.
+        </p>
       </div>
 
       <!-- CATEGORY SLIDER PANEL -->
@@ -157,11 +149,6 @@
                   <!-- Ring putus-putus -->
                   <div
                     class="absolute left-[7%] top-0 h-full w-[87%] rounded-full border border-dashed border-white/10"
-                  ></div>
-
-                  <!-- Ring glass gradient -->
-                  <div
-                    class="absolute left-[14.5%] top-[8.3%] h-[83.3%] w-[72.6%] rounded-full border border-white/15 bg-gradient-to-b from-white/[0.14] to-white/[0.02]"
                   ></div>
 
                   <!-- FOTO UTAMA -->
@@ -350,6 +337,48 @@ const categories = [
       leftAlt: "Minyak Rosebrand",
       right: "images/indomie.png",
       rightAlt: "Indomie",
+    },
+  },
+  {
+    label: "Buah Segar",
+    title: "Berbagai Macam",
+    titleAccent: "Buah Segar.",
+    desc: "Beragam pilihan buah segar berkualitas untuk lengkapi kebutuhan nutrisi.",
+    images: {
+      main: "/images/pisang.png",
+      mainAlt: "Pisang segar",
+      left: "/images/jeruk.png",
+      leftAlt: "Jeruk segar",
+      right: "/images/mangga.png",
+      rightAlt: "Mangga segar",
+    },
+  },
+  {
+    label: "Jajanan Pasar",
+    title: "Berbagai Jenis",
+    titleAccent: "Jajanan Pasar.",
+    desc: "Aneka jajanan tradisional dengan cita rasa khas.",
+    images: {
+      main: "/images/bubur-sumsum.png",
+      mainAlt: "Bubur sumsum",
+      left: "/images/bubur-kacang-ijo.png",
+      leftAlt: "Bubur kacang ijo",
+      right: "/images/kue-pastel.png",
+      rightAlt: "Kue pastel",
+    },
+  },
+  {
+    label: "Frozen Food",
+    title: "Berbagai Macam",
+    titleAccent: "Frozen Food.",
+    desc: "Aneka olahan makanan berkualitas dan higienis yang praktis disajikan kapan saja.",
+    images: {
+      main: "/images/nugget.png",
+      mainAlt: "Nugget",
+      left: "/images/bakso.png",
+      leftAlt: "Bakso",
+      right: "/images/sosis.png",
+      rightAlt: "Sosis",
     },
   },
 ];
