@@ -259,12 +259,20 @@ onBeforeUnmount(() => {
     about-cart-fade 255ms linear 200ms both;
 }
 @keyframes about-cart-slide {
-  from { transform: translateX(-160%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-160%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 @keyframes about-cart-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Daun tumbuh dengan efek pegas. Delay tiap daun diatur lewat style inline. */
@@ -272,27 +280,90 @@ onBeforeUnmount(() => {
   animation: about-leaf-grow 2000ms linear both;
 }
 @keyframes about-leaf-grow {
-  0% { opacity: 0.00; transform: scale(0.000) rotate(-35.0deg); }
-  5% { opacity: 0.35; transform: scale(0.140) rotate(-30.1deg); }
-  10% { opacity: 1.00; transform: scale(0.439) rotate(-19.6deg); }
-  15% { opacity: 1.00; transform: scale(0.753) rotate(-8.6deg); }
-  20% { opacity: 1.00; transform: scale(0.995) rotate(-0.2deg); }
-  25% { opacity: 1.00; transform: scale(1.134) rotate(4.7deg); }
-  30% { opacity: 1.00; transform: scale(1.179) rotate(6.3deg); }
-  35% { opacity: 1.00; transform: scale(1.159) rotate(5.6deg); }
-  40% { opacity: 1.00; transform: scale(1.107) rotate(3.7deg); }
-  45% { opacity: 1.00; transform: scale(1.050) rotate(1.7deg); }
-  50% { opacity: 1.00; transform: scale(1.005) rotate(0.2deg); }
-  55% { opacity: 1.00; transform: scale(0.978) rotate(-0.8deg); }
-  60% { opacity: 1.00; transform: scale(0.968) rotate(-1.1deg); }
-  65% { opacity: 1.00; transform: scale(0.971) rotate(-1.0deg); }
-  70% { opacity: 1.00; transform: scale(0.980) rotate(-0.7deg); }
-  75% { opacity: 1.00; transform: scale(0.990) rotate(-0.3deg); }
-  80% { opacity: 1.00; transform: scale(0.998) rotate(-0.1deg); }
-  85% { opacity: 1.00; transform: scale(1.004) rotate(0.1deg); }
-  90% { opacity: 1.00; transform: scale(1.006) rotate(0.2deg); }
-  95% { opacity: 1.00; transform: scale(1.005) rotate(0.2deg); }
-  100% { opacity: 1.00; transform: scale(1.000) rotate(0.0deg); }
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-35deg);
+  }
+  5% {
+    opacity: 0.35;
+    transform: scale(0.14) rotate(-30.1deg);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(0.439) rotate(-19.6deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(0.753) rotate(-8.6deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.995) rotate(-0.2deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.134) rotate(4.7deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.179) rotate(6.3deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.159) rotate(5.6deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.107) rotate(3.7deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.05) rotate(1.7deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.005) rotate(0.2deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.978) rotate(-0.8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.968) rotate(-1.1deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.971) rotate(-1deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.98) rotate(-0.7deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(0.99) rotate(-0.3deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(0.998) rotate(-0.1deg);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1.004) rotate(0.1deg);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1.006) rotate(0.2deg);
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1.005) rotate(0.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* Di akhir siklus, semuanya memudar lalu mengulang dari awal */
@@ -300,8 +371,14 @@ onBeforeUnmount(() => {
   animation: about-stage-out 320ms cubic-bezier(0.11, 0, 0.5, 0) 3900ms both;
 }
 @keyframes about-stage-out {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.12); }
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
 }
 
 /* Hormati pengaturan "kurangi gerakan": tampil diam */

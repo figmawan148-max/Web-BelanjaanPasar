@@ -1,4 +1,3 @@
-
 <template>
   <header
     class="fixed top-4 left-0 right-0 z-50 w-full px-4 md:top-5 md:px-8"
@@ -18,16 +17,10 @@
         <span
           class="flex h-9 w-9 items-center justify-center rounded-full from-[#E6F8ED] transition-transform duration-300 group-hover:scale-110"
         >
-          <img
-            src="/icons/logo.svg"
-            alt=""
-            class="h-5 w-6"
-          />
+          <img src="/icons/logo.svg" alt="" class="h-5 w-6" />
         </span>
 
-        <span
-          class="font-['Nunito'] text-[16px] font-extrabold text-[#131b2e]"
-        >
+        <span class="font-['Nunito'] text-[16px] font-extrabold text-[#131b2e]">
           Belanjaan Pasar
         </span>
       </a>
@@ -53,14 +46,15 @@
 
       <!-- Right Action -->
       <div class="flex items-center gap-2">
-
         <!-- Hamburger Button (Mobile) -->
         <button
           type="button"
           @click="toggleMenu"
           :aria-expanded="isMenuOpen"
           aria-controls="mobile-navigation"
-          :aria-label="isMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
+          :aria-label="
+            isMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+          "
           class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#131b2e] transition-colors duration-200 hover:bg-[#E6F8ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1faf38] lg:hidden"
         >
           <!-- Hamburger Icon -->
@@ -110,11 +104,8 @@
             class="h-[18px] w-[18px] brightness-0 invert"
           />
 
-          <span class="hidden sm:inline">
-            AplikasI Segera Hadir
-          </span>
+          <span class="hidden sm:inline"> AplikasI Segera Hadir </span>
         </a>
-
       </div>
     </div>
 
@@ -160,29 +151,28 @@
         </a>
       </nav>
     </Transition>
-
   </header>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const isMenuOpen = ref(false)
+const isMenuOpen = ref(false);
 
 const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
-}
+  isMenuOpen.value = !isMenuOpen.value;
+};
 
 const closeMenu = () => {
-  isMenuOpen.value = false
-}
+  isMenuOpen.value = false;
+};
 
 const links = [
-  { label: 'Produk', href: '#produk' },
-  { label: 'Keunggulan', href: '#keunggulan' },
-  { label: 'Layanan', href: '#layanan' },
-  { label: 'Cara Pesan', href: '#cara-pesan' },
-  { label: 'Tentang Kami', href: '#tentang-kami' },
-  { label: 'Lokasi & Kontak', href: '#kontak' },
-]
+  { label: "Produk", href: "#produk" },
+  { label: "Keunggulan", href: "#keunggulan" },
+  { label: "Layanan", href: "#layanan" },
+  { label: "Cara Pesan", href: "#cara-pesan" },
+  { label: "Tentang Kami", href: "#tentang-kami" },
+  { label: "Lokasi & Kontak", href: "#kontak" },
+];
 </script>
