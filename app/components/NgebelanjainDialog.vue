@@ -33,30 +33,37 @@
             class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-[#131B2E]/50 transition-colors duration-200 hover:bg-[#E6F8ED] hover:text-[#131B2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1faf38]"
             @click="close"
           >
-            <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              class="h-[18px] w-[18px]"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
 
           <!-- 1. Ikon visual -->
-          <div class="relative mx-auto flex h-[88px] w-[88px] items-center justify-center">
-            <span class="absolute -inset-3.5 rounded-[34px] border border-[#1faf38]/20"></span>
-            <span class="absolute -inset-7 rounded-[44px] border border-[#1faf38]/10"></span>
+          <div
+            class="relative mx-auto flex h-[88px] w-[88px] items-center justify-center"
+          >
             <span
-              class="relative flex h-full w-full items-center justify-center rounded-[26px] bg-gradient-to-br from-[#1faf38] to-[#00652c] shadow-lg shadow-[#1faf38]/30"
-            >
-              <svg viewBox="0 0 24 24" class="h-11 w-11 text-white" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 7h12l1 13H5L6 7z" />
-                <path d="M9 7a3 3 0 016 0" />
-                <path d="M9.5 14l2 2 3.5-4" />
-              </svg>
-            </span>
+              class="absolute -inset-3.5 rounded-[34px] border border-[#1faf38]/20"
+            ></span>
             <span
-              class="absolute -right-2.5 -top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#ffb040] text-[#3a2400] shadow-md ring-4 ring-white"
+              class="absolute -inset-7 rounded-[44px] border border-[#1faf38]/10"
+            ></span>
+            <span
+              class="relative flex h-full w-full items-center justify-center rounded-[26px] bg-gradient-to-br from-white to-[#E6F8ED] shadow-lg shadow-[#1faf38]/30"
             >
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
-                <path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" />
-              </svg>
+              <img
+                src="/icons/logo.svg"
+                alt="Logo Belanjaan Pasar"
+                class="h-14 w-14 object-contain"
+              />
             </span>
           </div>
 
@@ -77,7 +84,7 @@
             dan menitipkan pembelian kebutuhan pasar Anda.
           </p>
 
-          <!-- 6. QR Code (hanya di laptop/PC) -->
+          <!-- 6. QR Code (hanya di tampilan desktop) -->
           <div v-if="showQr" class="relative mt-6 flex flex-col items-center">
             <div
               class="rounded-2xl border-2 border-dashed border-[#1faf38]/40 bg-white p-3"
@@ -100,23 +107,47 @@
 
           <!-- 4 & 5. Tombol -->
           <div class="relative mt-6 flex flex-col gap-3">
+            <!-- Tombol utama: hanya di tampilan responsive (HP/tablet).
+                 Di desktop diganti QR Code. -->
             <button
+              v-if="showPrimary"
               ref="primaryEl"
               type="button"
               class="group flex h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#137A32] text-[16px] font-bold text-white shadow-[0_10px_20px_-8px_rgba(0,101,44,0.6)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#00652C] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1faf38]"
               @click="openApp"
             >
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1z" />
+              <svg
+                viewBox="0 0 24 24"
+                class="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1z"
+                />
                 <path d="M11 18h2" />
               </svg>
               Buka Aplikasi
-              <svg viewBox="0 0 24 24" class="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                class="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </button>
 
             <button
+              ref="secondaryEl"
               type="button"
               class="flex h-14 w-full items-center justify-center rounded-2xl border-2 border-[#131B2E]/15 bg-white text-[16px] font-bold text-[#131B2E] transition-colors duration-200 hover:border-[#137A32] hover:bg-[#E6F8ED] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1faf38]"
               @click="close"
@@ -131,7 +162,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -146,15 +177,34 @@ const SMART_LINK = "https://belanjaanpasar.id/ngebelanjain";
 const APP_DEEP_LINK = "belanjaanpasar://ngebelanjain";
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=id.belanjaanpasar.app";
-const APP_STORE_URL = "https://apps.apple.com/id/app/belanjaan-pasar/id0000000000";
+const APP_STORE_URL =
+  "https://apps.apple.com/id/app/belanjaan-pasar/id0000000000";
 
-const showQr = ref(false);
+// Tampilan desktop = mouse (pointer halus) DAN lebar layar >= 768px.
+// Desktop: tampil QR Code, tombol "Buka Aplikasi" disembunyikan.
+// HP/tablet atau jendela browser yang dipersempit: tombol tampil, tanpa QR.
+const DESKTOP_QUERY =
+  "(hover: hover) and (pointer: fine) and (min-width: 768px)";
+
+const isDesktop = ref(false);
+const qrFailed = ref(false);
 const qrSrc = ref("");
 const dialogEl = ref(null);
 const primaryEl = ref(null);
+const secondaryEl = ref(null);
+
+const showQr = computed(() => isDesktop.value && !qrFailed.value);
+// Jika QR gagal dibuat di desktop, tombol tetap muncul sebagai cadangan
+const showPrimary = computed(() => !isDesktop.value || qrFailed.value);
 
 let lastFocused = null;
 let prevOverflow = "";
+let mql = null;
+
+function onMediaChange(e) {
+  isDesktop.value = e.matches;
+  if (e.matches) makeQr();
+}
 
 const close = () => emit("update:modelValue", false);
 
@@ -171,15 +221,15 @@ async function makeQr() {
       color: { dark: "#00250f", light: "#ffffff" },
     });
   } catch {
-    // Jika QR gagal dibuat, sembunyikan blok QR; tombol utama tetap berfungsi.
-    showQr.value = false;
+    // Jika QR gagal dibuat, sembunyikan blok QR dan tampilkan tombol sebagai cadangan.
+    qrFailed.value = true;
   }
 }
 
 /* ---------- Buka aplikasi ---------- */
 function openApp() {
-  // Laptop/PC: buka smart link di tab baru
-  if (showQr.value) {
+  // Desktop (hanya terjadi jika QR gagal dibuat): buka smart link di tab baru
+  if (isDesktop.value) {
     window.open(SMART_LINK, "_blank", "noopener");
     return;
   }
@@ -215,7 +265,9 @@ function onKeydown(e) {
   if (e.key !== "Tab" || !dialogEl.value) return;
 
   const focusable = [
-    ...dialogEl.value.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])"),
+    ...dialogEl.value.querySelectorAll(
+      "button, a[href], [tabindex]:not([tabindex='-1'])",
+    ),
   ].filter((el) => !el.disabled);
   if (!focusable.length) return;
 
@@ -233,6 +285,8 @@ function onKeydown(e) {
 function cleanup() {
   document.body.style.overflow = prevOverflow;
   document.removeEventListener("keydown", onKeydown);
+  mql?.removeEventListener("change", onMediaChange);
+  mql = null;
 }
 
 watch(
@@ -240,14 +294,19 @@ watch(
   async (open) => {
     if (open) {
       lastFocused = document.activeElement;
-      // QR hanya untuk perangkat dengan mouse (laptop/PC)
-      showQr.value = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      // Tentukan desktop/responsive, dan ikuti jika jendela diubah ukurannya
+      qrFailed.value = false;
+      mql?.removeEventListener("change", onMediaChange);
+      mql = window.matchMedia(DESKTOP_QUERY);
+      isDesktop.value = mql.matches;
+      mql.addEventListener("change", onMediaChange);
       prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       document.addEventListener("keydown", onKeydown);
       await nextTick();
-      primaryEl.value?.focus();
-      if (showQr.value) makeQr();
+      // Fokus awal: tombol utama (responsive) atau tombol tutup (desktop)
+      (primaryEl.value ?? secondaryEl.value)?.focus();
+      if (isDesktop.value) makeQr();
     } else {
       cleanup();
       lastFocused?.focus?.();
