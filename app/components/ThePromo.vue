@@ -11,10 +11,43 @@ const waLink = (text) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 // =====================================
-// ANNOUNCEMENT BAR
+// WEB-TO-APP DEMO
 // =====================================
 
-const showBar = ref(true);
+const APP_DEMO_URL = "/app-demo";
+
+const SMART_BANNER_URL = `${APP_DEMO_URL}?source=smart-banner`;
+
+// Ganti dengan link halaman voucher jika sudah tersedia.
+const VOUCHER_URL = "#";
+
+// =====================================
+// FORMAT HARGA
+// =====================================
+
+const rupiah = (number) => `Rp ${Number(number).toLocaleString("id-ID")}`;
+
+// =====================================
+// DESKTOP ANNOUNCEMENT BAR
+// =====================================
+
+// State khusus announcement desktop.
+// Tidak mengendalikan konten promo utama.
+
+const showDesktopAnnouncement = ref(true);
+
+// =====================================
+// SMART APP BANNER - MOBILE
+// =====================================
+
+// State global agar TheNavbar.vue dapat membaca
+// apakah Smart App Banner sedang ditampilkan.
+
+const showSmartAppBanner = useState("smart-app-banner-visible-v2", () => true);
+
+// =====================================
+// ANNOUNCEMENT DATA
+// =====================================
 
 const announcements = [
   "Antar ke rumah radius 7 km dari Pasar Alfa Indah",
@@ -22,13 +55,6 @@ const announcements = [
   "Bayar dengan Transfer BCA, QRIS, atau COD",
   "Flash sale hari ini, stok terbatas!",
 ];
-
-// =====================================
-// TUKAR VOUCHER
-// =====================================
-
-// Ganti dengan link halaman voucher ketika tersedia.
-const VOUCHER_URL = "#";
 
 // =====================================
 // FLASH SALE
@@ -157,14 +183,6 @@ const countdown = computed(() => {
     },
   ];
 });
-
-// =====================================
-// FORMAT HARGA
-// =====================================
-
-const rupiah = (number) => {
-  return `Rp ${number.toLocaleString("id-ID")}`;
-};
 </script>
 
 <template>
@@ -174,12 +192,12 @@ const rupiah = (number) => {
 
   <section id="promo" class="relative overflow-clip bg-[#E6F8ED]">
     <!-- =====================================
-         STICKY ANNOUNCEMENT BAR
+         DESKTOP ANNOUNCEMENT BAR
     ====================================== -->
 
     <div
-      v-if="showBar"
-      class="sticky top-[var(--promo-bar-top,0px)] z-40 bg-gradient-to-r from-[#00250f] via-[#003d1a] to-[#00652c] text-white shadow-lg shadow-black/10"
+      v-if="showDesktopAnnouncement"
+      class="sticky top-[var(--promo-bar-top,0px)] z-40 hidden bg-gradient-to-r from-[#00250f] via-[#003d1a] to-[#00652c] text-white shadow-lg shadow-black/10 sm:block"
     >
       <div
         class="mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2.5 md:px-10"
@@ -206,6 +224,7 @@ const rupiah = (number) => {
                 class="flex items-center gap-2 whitespace-nowrap"
               >
                 <span class="h-1.5 w-1.5 rounded-full bg-[#a9e6b6]"></span>
+
                 {{ msg }}
               </li>
             </ul>
@@ -236,7 +255,7 @@ const rupiah = (number) => {
           type="button"
           aria-label="Tutup pengumuman"
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a9e6b6]"
-          @click="showBar = false"
+          @click="showDesktopAnnouncement = false"
         >
           <svg
             viewBox="0 0 24 24"
@@ -251,6 +270,86 @@ const rupiah = (number) => {
           </svg>
         </button>
       </div>
+    </div>
+
+    <!-- =====================================
+         SMART APP BANNER - MOBILE
+    ====================================== -->
+
+    <div
+      v-if="showSmartAppBanner"
+      class="smart-app-banner fixed inset-x-0 top-0 z-[70] flex h-[60px] box-border items-center gap-2.5 border-b border-white/10 bg-[#00250F] px-3 text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.4)] sm:hidden"
+    >
+      <!-- Icon aplikasi -->
+      <span
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1F6B3A] text-[#A9E6B6]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="6.5" y="2" width="11" height="20" rx="2.5" />
+          <path d="M10 18.5h4" />
+        </svg>
+      </span>
+
+      <!-- Informasi -->
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[11px] font-extrabold leading-tight">
+          Belanja lebih praktis di aplikasi
+        </p>
+
+        <p class="mt-1 truncate text-[9.5px] text-white/65">
+          Jelajahi produk dan layanan kami
+        </p>
+      </div>
+
+      <!-- CTA -->
+      <NuxtLink
+        :to="SMART_BANNER_URL"
+        class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#A9E6B6] px-3 text-[11px] font-extrabold text-[#003D1A] transition-all duration-200 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Buka App
+
+        <svg
+          viewBox="0 0 24 24"
+          class="h-3.5 w-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </NuxtLink>
+
+      <!-- Tutup banner -->
+      <button
+        type="button"
+        aria-label="Tutup Smart App Banner"
+        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        @click="showSmartAppBanner = false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
 
     <!-- =====================================
@@ -331,8 +430,8 @@ const rupiah = (number) => {
                 Belanjaan Pasar.
               </p>
 
-              <a
-                :href="VOUCHER_URL"
+              <NuxtLink
+                :to="VOUCHER_URL"
                 class="group/btn mt-5 inline-flex items-center gap-2 rounded-full bg-[#00652c] px-7 py-3 text-[14.5px] font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#1faf38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1faf38]"
               >
                 <svg
@@ -350,8 +449,9 @@ const rupiah = (number) => {
                   />
                   <path d="M14 6v12" stroke-dasharray="2 2.5" />
                 </svg>
-                <span class="font-semibold">Tukar Voucher</span>
-              </a>
+
+                <span class="font-semibold"> Buka Aplikasi Sekarang </span>
+              </NuxtLink>
             </div>
           </article>
 
@@ -400,7 +500,7 @@ const rupiah = (number) => {
               </h3>
 
               <p class="mt-2 text-[14px] text-[#FAF9F5]/80">
-                Beragam produk pilihan dengan harga spesial minggu. ini.
+                Beragam produk pilihan dengan harga spesial minggu ini.
               </p>
             </div>
 
@@ -540,13 +640,11 @@ const rupiah = (number) => {
 
             <div>
               <p
-                class="font-['Plus_Jakarta_Sans'] text-[32px] font-extrabold text-[#000000]"
+                class="font-['Plus_Jakarta_Sans'] text-[28px] font-extrabold leading-tight text-[#000000] sm:text-[32px]"
               >
                 Jarak Maksimal
 
-                <span class="ml-1 text-[32px] font-extrabold text-[#00652c]/80"
-                  >7 km</span
-                >
+                <span class="text-[#00652c]/80"> 7 km </span>
               </p>
 
               <h3 class="mt-2 text-[16px] font-bold text-[#131B2E]">
@@ -579,10 +677,7 @@ const rupiah = (number) => {
               linear-gradient(153deg, #00250f 0%, #003d1a 45%, #00652c 125%);
           "
         >
-          <!-- =====================================
-               FLASH SALE HEADER
-          ====================================== -->
-
+          <!-- FLASH SALE HEADER -->
           <div
             class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center"
           >
@@ -631,9 +726,8 @@ const rupiah = (number) => {
           </div>
 
           <!-- =====================================
-     FLASH SALE PRODUCT CARDS
-     CARD + TWIBBON PROPORSIONAL
-===================================== -->
+               FLASH SALE PRODUCT CARDS
+          ====================================== -->
 
           <ul
             class="-mx-2 mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-2 pb-3 md:mx-0 md:justify-center lg:grid lg:grid-cols-2 lg:justify-items-center lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-4"
@@ -646,14 +740,11 @@ const rupiah = (number) => {
               <article
                 class="group flex h-[340px] w-full flex-col overflow-hidden rounded-2xl border border-[#E8EDE9] bg-white p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_35px_-16px_rgba(0,37,15,0.3)]"
               >
-                <!-- =====================================
-     TWIBBON + PRODUCT IMAGE
-===================================== -->
-
+                <!-- TWIBBON + PRODUCT IMAGE -->
                 <div
                   class="relative mx-auto h-[210px] w-[210px] shrink-0 overflow-hidden rounded-xl bg-white"
                 >
-                  <!-- Twibbon sebagai background / bingkai -->
+                  <!-- Twibbon -->
                   <img
                     src="/images/twibbon.png"
                     alt=""
@@ -661,7 +752,7 @@ const rupiah = (number) => {
                     class="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-fill"
                   />
 
-                  <!-- Product Image di atas Twibbon -->
+                  <!-- Product Image -->
                   <img
                     :src="p.image"
                     :alt="p.name"
@@ -671,10 +762,7 @@ const rupiah = (number) => {
                   />
                 </div>
 
-                <!-- =====================================
-           PRODUCT INFORMATION
-      ====================================== -->
-
+                <!-- PRODUCT INFORMATION -->
                 <div class="mt-2 flex min-h-0 flex-1 flex-col px-1">
                   <!-- Product Name + Rating -->
                   <div class="flex min-h-[38px] items-start gap-2">
@@ -744,7 +832,7 @@ const rupiah = (number) => {
 
 <style scoped>
 /* =====================================
-   ANNOUNCEMENT MARQUEE
+   DESKTOP ANNOUNCEMENT MARQUEE
 ===================================== */
 
 .promo-marquee-track {
@@ -764,6 +852,18 @@ const rupiah = (number) => {
     transform: translateX(-50%);
   }
 }
+
+/* =====================================
+   SMART APP BANNER
+===================================== */
+
+.smart-app-banner {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .promo-marquee-track {

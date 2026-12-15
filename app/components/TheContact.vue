@@ -1,7 +1,7 @@
 <template>
   <section
     id="kontak"
-    class="relative overflow-hidden bg-[#E6F8ED] px-5 py-20 md:px-10"
+    class="relative overflow-hidden bg-[#E6F8ED] px-5 py-16 md:px-10 md:py-20"
   >
     <!-- Dekorasi -->
     <div
@@ -38,28 +38,6 @@
             </span>
           </h2>
         </div>
-
-        <!-- Button Hubungi Kami -->
-        <a
-          :href="waLink"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group inline-flex h-14 w-fit shrink-0 items-center gap-[10px] rounded-full bg-[#1F6B3A] px-7 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#164F2B] hover:shadow-[0_14px_30px_-10px_rgba(31,107,58,0.5)]"
-        >
-          <img
-            src="/icons/icon-whatsapp-filled.svg"
-            alt=""
-            class="h-[18px] w-[18px] brightness-0 invert"
-          />
-
-          Hubungi Kami
-
-          <img
-            src="/icons/icon-arrow-small.svg"
-            alt=""
-            class="h-[18px] w-[18px] brightness-0 invert transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </a>
       </div>
 
       <!-- =====================================
@@ -173,12 +151,12 @@
               class="group flex flex-col items-center gap-2 rounded-xl border border-[#1F6B3A]/10 bg-white py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1F6B3A]/30"
             >
               <span
-                class="flex h-9 w-9 items-center justify-center rounded-full bg-[#1F6B3A] transition-colors duration-300 group-hover:bg-[#164F2B]"
+                class="flex h-9 w-9 items-center justify-center rounded-full"
               >
                 <img
-                  src="/icons/icon-whatsapp-filled.svg"
+                  src="/icons/icon-Whatsapp.svg"
                   alt=""
-                  class="h-4 w-4 brightness-0 invert"
+
                 />
               </span>
 

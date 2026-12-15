@@ -132,7 +132,7 @@ function toggle(id) {
 <template>
   <section
     id="faq"
-    class="relative overflow-hidden bg-[#E6F8ED] px-5 py-20 md:px-10 md:py-28"
+    class="relative overflow-hidden bg-[#E6F8ED] px-5 pt-12 pb-4 md:px-10 md:pt-16 md:pb-4"
   >
     <!-- =====================================
          BACKGROUND DECORATION
@@ -143,7 +143,7 @@ function toggle(id) {
     ></div>
 
     <div
-      class="pointer-events-none absolute -left-20 bottom-0 h-[340px] w-[340px] rounded-full bg-[#A9E6B6]/25 blur-[120px]"
+      class="pointer-events-none absolute -left-20 bottom-0 h-[390px] w-[340px] rounded-full bg-[#A9E6B6]/25 blur-[120px]"
     ></div>
 
     <div class="relative mx-auto max-w-[1280px]">

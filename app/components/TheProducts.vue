@@ -121,19 +121,6 @@
                   </p>
 
                   <div class="mt-8 flex flex-wrap items-center gap-3">
-                    <a
-                      href="#"
-                      class="flex h-12 items-center gap-[10px] rounded-xl bg-[#faf9f5] px-6 text-[15px] font-bold text-[#00652c] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-                    >
-                      Lihat produk
-
-                      <img
-                        src="/icons/icon-arrow-right-green.svg"
-                        alt=""
-                        class="h-[18px] w-[18px]"
-                      />
-                    </a>
-
                     <span
                       class="flex h-12 items-center rounded-full border border-[#1faf38]/50 bg-[#1faf38]/20 px-4 text-[12.5px] font-bold text-[#a9e6b6] backdrop-blur-md"
                     >
@@ -224,7 +211,7 @@ import { ref, onMounted, onBeforeUnmount } from "vue";
 
 /* =========================================
    CATEGORY DATA
-   ========================================= */
+========================================= */
 
 const categories = [
   {
@@ -385,7 +372,7 @@ const categories = [
 
 /* =========================================
    SLIDER STATE
-   ========================================= */
+========================================= */
 
 const activeSlide = ref(0);
 
@@ -396,7 +383,7 @@ let isHovered = false;
 
 /* =========================================
    AUTOPLAY
-   ========================================= */
+========================================= */
 
 const stopAutoplay = () => {
   if (autoplayTimer !== null) {
@@ -431,7 +418,7 @@ const restartAutoplay = () => {
 
 /* =========================================
    MANUAL NAVIGATION
-   ========================================= */
+========================================= */
 
 const nextSlide = () => {
   activeSlide.value = (activeSlide.value + 1) % categories.length;
@@ -455,7 +442,7 @@ const goToSlide = (index) => {
 
 /* =========================================
    MOUSE / TOUCH DRAG SUPPORT
-   ========================================= */
+========================================= */
 
 const pointerStartX = ref(0);
 const pointerStartY = ref(0);
@@ -507,7 +494,7 @@ const handlePointerCancel = () => {
 
 /* =========================================
    LIFECYCLE
-   ========================================= */
+========================================= */
 
 onMounted(() => {
   startAutoplay();

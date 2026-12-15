@@ -1,6 +1,9 @@
 <template>
   <header
-    class="fixed top-4 left-0 right-0 z-50 w-full px-4 md:top-5 md:px-8"
+    :class="[
+      'fixed left-0 right-0 z-50 w-full px-4 transition-[top] duration-200 md:top-5 md:px-8',
+      isSmartBannerVisible ? 'top-[68px]' : 'top-4',
+    ]"
     @keydown.esc="closeMenu"
   >
     <!-- Main Navbar -->
@@ -15,7 +18,7 @@
         @click="closeMenu"
       >
         <span
-          class="flex h-9 w-9 items-center justify-center rounded-full from-[#E6F8ED] transition-transform duration-300 group-hover:scale-110"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-[#E6F8ED] transition-transform duration-300 group-hover:scale-110"
         >
           <img src="/icons/logo.svg" alt="" class="h-5 w-6" />
         </span>
@@ -34,6 +37,7 @@
           v-for="link in links"
           :key="link.label"
           :href="link.href"
+          @click="closeMenu"
           class="group relative rounded-full px-4 py-2 text-[14px] font-semibold text-[#131b2e]/75 transition-colors duration-200 hover:text-[#131b2e]"
         >
           {{ link.label }}
@@ -66,6 +70,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -83,6 +88,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -104,7 +110,7 @@
             class="h-[18px] w-[18px] brightness-0 invert"
           />
 
-          <span class="hidden sm:inline"> AplikasI Segera Hadir </span>
+          <span class="hidden sm:inline">Aplikasi Segera Hadir</span>
         </a>
       </div>
     </div>
@@ -141,6 +147,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -157,6 +164,20 @@
 <script setup>
 import { ref } from "vue";
 
+// =====================================
+// SMART APP BANNER STATE
+// =====================================
+
+// Wajib sama dengan state di ThePromo.vue.
+const isSmartBannerVisible = useState(
+  "smart-app-banner-visible-v2",
+  () => true,
+);
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
 const isMenuOpen = ref(false);
 
 const toggleMenu = () => {
@@ -167,12 +188,16 @@ const closeMenu = () => {
   isMenuOpen.value = false;
 };
 
+// =====================================
+// NAVIGATION LINKS
+// =====================================
+
 const links = [
-  { label: "Produk", href: "#produk" },
-  { label: "Keunggulan", href: "#keunggulan" },
-  { label: "Layanan", href: "#layanan" },
-  { label: "Cara Pesan", href: "#cara-pesan" },
-  { label: "Tentang Kami", href: "#tentang-kami" },
-  { label: "Lokasi & Kontak", href: "#kontak" },
+  { label: "Produk", href: "/#produk" },
+  { label: "Keunggulan", href: "/#keunggulan" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Cara Pesan", href: "/#cara-pesan" },
+  { label: "Tentang Kami", href: "/#tentang-kami" },
+  { label: "Lokasi & Kontak", href: "/#kontak" },
 ];
 </script>
