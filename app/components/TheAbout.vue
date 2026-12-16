@@ -166,22 +166,7 @@ onMounted(async () => {
             </p>
           </div>
 
-          <dl v-reveal="240" class="mt-8 grid grid-cols-3 gap-3">
-            <div
-              v-for="s in stats"
-              :key="s.label"
-              class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 backdrop-blur-sm"
-            >
-              <dt class="order-2 mt-1 text-[12px] font-medium text-[#a9e6b6]">
-                {{ s.label }}
-              </dt>
-              <dd
-                class="font-['Plus_Jakarta_Sans'] text-xl font-extrabold text-white md:text-2xl"
-              >
-                {{ s.value }}
-              </dd>
-            </div>
-          </dl>
+         
         </div>
       </div>
 

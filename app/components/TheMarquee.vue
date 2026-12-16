@@ -45,11 +45,15 @@
           <ul
             v-for="row in 2"
             :key="row"
-            class="mq-row flex items-center gap-5 px-5 md:gap-7 md:px-8"
+            class="mq-row flex items-center gap-5 pl-5 pr-0 md:gap-7 md:pl-7 md:pr-0"
             :class="{ 'mq-dup': row === 2 }"
             :aria-hidden="row === 2"
           >
-            <li v-for="(item, i) in items" :key="item.label" class="shrink-0">
+            <li
+              v-for="(item, i) in items"
+              :key="item.label"
+              class="shrink-0"
+            >
               <!--
                 Tombol hanya untuk interaksi preview.
                 Tidak memiliki fungsi navigasi ketika diklik.
@@ -57,7 +61,9 @@
               <button
                 type="button"
                 :tabindex="row === 2 ? -1 : 0"
-                :aria-describedby="isActive(row, i) ? 'mq-preview' : undefined"
+                :aria-describedby="
+                  isActive(row, i) ? 'mq-preview' : undefined
+                "
                 class="mq-pill flex items-center gap-3 whitespace-nowrap rounded-full border py-2 pl-2 pr-6 text-lg tracking-[-0.3px] transition-all duration-200 hover:border-white hover:bg-white hover:text-[#00652c] hover:shadow-[0_10px_24px_-10px_rgba(0,37,15,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 :class="[
                   i % 2 === 0 ? 'font-extrabold' : 'font-semibold italic',

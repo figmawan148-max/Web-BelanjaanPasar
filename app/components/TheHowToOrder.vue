@@ -20,7 +20,7 @@
     <div class="relative mx-auto max-w-[1280px]">
       <!-- =====================================
            HEADER
-           ===================================== -->
+      ===================================== -->
 
       <div v-reveal class="mb-10 md:mb-12">
         <p
@@ -42,7 +42,7 @@
 
       <!-- =====================================
            EMPAT LANGKAH PEMESANAN
-           ===================================== -->
+      ===================================== -->
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div
@@ -56,7 +56,7 @@
             <span
               class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#1FAF38]/20 bg-[#1FAF38]/15 text-[#A9E6B6] transition-all duration-300 group-hover:bg-[#1FAF38] group-hover:text-[#0B1F14]"
             >
-              <!-- Icon 01: Grid -->
+              <!-- Icon 01 -->
               <img
                 v-if="index === 0"
                 src="/icons/icon-trust-white.svg"
@@ -64,7 +64,7 @@
                 class="h-5 w-5 object-contain"
               />
 
-              <!-- Icon 02: Location -->
+              <!-- Icon 02 -->
               <img
                 v-else-if="index === 1"
                 src="/icons/icon-location.svg"
@@ -72,7 +72,7 @@
                 class="h-5 w-5 object-contain"
               />
 
-              <!-- Icon 03: Payment -->
+              <!-- Icon 03 -->
               <img
                 v-else-if="index === 2"
                 src="/icons/icon-create.svg"
@@ -80,7 +80,7 @@
                 class="h-5 w-5 object-contain"
               />
 
-              <!-- Icon 04: Delivery -->
+              <!-- Icon 04 -->
               <img
                 v-else
                 src="/icons/icon-checklist.svg"
@@ -120,15 +120,15 @@
       </div>
 
       <!-- =====================================
-     CTA FITUR NGEBELANJAIN
-     ===================================== -->
+           CTA FITUR NGEBELANJAIN
+      ===================================== -->
 
       <div
         class="relative mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[26px] bg-[#E6F8ED] p-7 shadow-[0_1px_2px_rgba(19,27,46,0.04),0_12px_32px_-12px_rgba(19,27,46,0.14)] md:mt-16 md:gap-6 md:p-10 lg:min-h-[740px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:p-14"
       >
         <!-- =====================================
-       CTA TEXT
-  ===================================== -->
+             CTA TEXT
+        ===================================== -->
 
         <div v-reveal class="relative z-10 flex flex-col justify-center">
           <!-- Eyebrow -->
@@ -160,7 +160,7 @@
           <!-- CTA Button -->
           <button
             type="button"
-            class="group mt-8 inline-flex h-12 w-fit items-center justify-center gap-[10px] rounded-xl bg-[#137A32] px-6 text-[15px] font-bold tracking-[-0.075px] text-white shadow-[0_10px_12px_rgba(0,101,44,0.35)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#00652C] hover:shadow-[0_12px_30px_-5px_rgba(0,101,44,0.35)] cursor-pointer"
+            class="group mt-8 inline-flex h-12 w-fit cursor-pointer items-center justify-center gap-[10px] rounded-xl bg-[#137A32] px-6 text-[15px] font-bold tracking-[-0.075px] text-white shadow-[0_10px_12px_rgba(0,101,44,0.35)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#00652C] hover:shadow-[0_12px_30px_-5px_rgba(0,101,44,0.35)]"
             @click="showDialog = true"
           >
             Coba Fitur
@@ -175,8 +175,9 @@
         </div>
 
         <!-- =====================================
-       APP MOCKUP
-  ===================================== -->
+             APP MOCKUP
+             BOUNCE ANIMATION
+        ===================================== -->
 
         <div
           v-reveal="150"
@@ -187,23 +188,37 @@
             class="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1FAF38]/15 blur-[70px]"
           ></div>
 
-          <!-- Mockup 1: Daftar Belanja
-         Posisi belakang / kiri -->
-          <img
-            src="/images/hero-app-ngebelanjain.png"
-            alt="Preview aplikasi Ngebelanjain untuk membuat daftar belanja dan memilih opsi pengiriman"
-            draggable="false"
-            class="absolute left-[1%] top-[7%] z-10 h-auto w-[45%] max-w-[330px] -rotate-[9deg] select-none object-contain transition-transform duration-500 hover:-translate-y-1"
-          />
+          <!-- =====================================
+               MOCKUP 1: DAFTAR BELANJA
+               POSISI BELAKANG / KIRI
+          ===================================== -->
 
-          <!-- Mockup 2: Pesanan Kosong
-         Posisi depan / kanan -->
-          <img
-            src="/images/hero-app-blank-ngebelanjain.png"
-            alt="Preview halaman pesanan kosong pada aplikasi Ngebelanjain"
-            draggable="false"
-            class="absolute left-[39%] top-[-4%] z-20 h-auto w-[55%] max-w-[375px] rotate-[9deg] select-none object-contain transition-transform duration-500 hover:-translate-y-1"
-          />
+          <div
+            class="howto-mockup-bounce howto-mockup-bounce--back absolute left-[1%] top-[7%] z-10 w-[45%] max-w-[330px]"
+          >
+            <img
+              src="/images/hero-app-ngebelanjain.png"
+              alt="Preview aplikasi Ngebelanjain untuk membuat daftar belanja dan memilih opsi pengiriman"
+              draggable="false"
+              class="h-auto w-full -rotate-[9deg] select-none object-contain transition-transform duration-500 hover:-translate-y-1"
+            />
+          </div>
+
+          <!-- =====================================
+               MOCKUP 2: PESANAN KOSONG
+               POSISI DEPAN / KANAN
+          ===================================== -->
+
+          <div
+            class="howto-mockup-bounce howto-mockup-bounce--front absolute left-[39%] top-[-4%] z-20 w-[55%] max-w-[375px]"
+          >
+            <img
+              src="/images/hero-app-blank-ngebelanjain.png"
+              alt="Preview halaman pesanan kosong pada aplikasi Ngebelanjain"
+              draggable="false"
+              class="h-auto w-full rotate-[9deg] select-none object-contain transition-transform duration-500 hover:-translate-y-1"
+            />
+          </div>
         </div>
         <!-- END APP IMAGE -->
       </div>
@@ -224,7 +239,7 @@ const showDialog = ref(false);
 
 /* =========================================
    EMPAT LANGKAH PEMESANAN
-   ========================================= */
+========================================= */
 
 const steps = [
   {
@@ -249,3 +264,41 @@ const steps = [
   },
 ];
 </script>
+
+<style scoped>
+/* =========================================
+   MOCKUP BOUNCE ANIMATION
+========================================= */
+
+/* Gerakan naik dan turun yang lembut */
+@keyframes howto-mockup-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Mockup belakang / kiri */
+.howto-mockup-bounce--back {
+  animation: howto-mockup-bounce 4.2s ease-in-out infinite;
+}
+
+/* Mockup depan / kanan
+   Memiliki jeda agar tidak bergerak bersamaan */
+.howto-mockup-bounce--front {
+  animation: howto-mockup-bounce 4.8s ease-in-out infinite;
+  animation-delay: -1.8s;
+}
+
+/* Menghormati pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .howto-mockup-bounce--back,
+  .howto-mockup-bounce--front {
+    animation: none;
+  }
+}
+</style>

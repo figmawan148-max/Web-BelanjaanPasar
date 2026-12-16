@@ -429,7 +429,7 @@ const countdown = computed(() => {
                   <path d="M14 6v12" stroke-dasharray="2 2.5" />
                 </svg>
 
-                <span class="font-semibold"> Buka Aplikasi Sekarang </span>
+                <span class="font-semibold"> Aplikasi Segera Hadir </span>
               </NuxtLink>
             </div>
           </article>
