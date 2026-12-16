@@ -5,8 +5,7 @@ import AppDownloadBlock from "./AppDownloadBlock.vue";
 // WHATSAPP CHANNEL BELANJAAN PASAR
 // =====================================
 
-const whatsappLink =
-  "https://whatsapp.com/channel/0029Vb9gpFKEFeXcZMLWJR0t";
+const whatsappLink = "https://whatsapp.com/channel/0029Vb9gpFKEFeXcZMLWJR0t";
 
 // =====================================
 // COPYRIGHT
@@ -312,10 +311,7 @@ const socials = [
 
           <!-- DOWNLOAD APLIKASI DESKTOP -->
           <div class="hidden min-w-0 w-full lg:block">
-            <AppDownloadBlock
-              variant="desktop"
-              class="block w-full min-w-0"
-            />
+            <AppDownloadBlock variant="desktop" class="block w-full min-w-0" />
           </div>
         </div>
       </div>
@@ -325,10 +321,7 @@ const socials = [
            TOMBOL DOWNLOAD SAJA
       ====================================== -->
 
-      <div
-        v-reveal
-        class="mt-7 border-b border-white/20 pb-7 lg:hidden"
-      >
+      <div v-reveal class="mt-7 border-b border-white/20 pb-7 lg:hidden">
         <AppDownloadBlock variant="mobile" />
       </div>
 

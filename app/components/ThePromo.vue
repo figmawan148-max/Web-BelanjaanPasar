@@ -310,27 +310,6 @@ const countdown = computed(() => {
         </p>
       </div>
 
-      <!-- CTA -->
-      <NuxtLink
-        :to="SMART_BANNER_URL"
-        class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#A9E6B6] px-3 text-[11px] font-extrabold text-[#003D1A] transition-all duration-200 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        Buka App
-
-        <svg
-          viewBox="0 0 24 24"
-          class="h-3.5 w-3.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </NuxtLink>
-
       <!-- Tutup banner -->
       <button
         type="button"

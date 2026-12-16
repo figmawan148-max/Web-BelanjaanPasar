@@ -3,10 +3,10 @@
        DESKTOP: GOOGLE PLAY + QR CODE
   ===================================== -->
 
-<div
-  v-if="variant === 'desktop'"
-  class="hidden relative mx-0 w-[155px] min-w-0 flex-col items-center text-center lg:flex lg:left-[40px]"
->
+  <div
+    v-if="variant === 'desktop'"
+    class="hidden relative mx-0 w-[155px] min-w-0 flex-col items-center text-center lg:flex lg:left-[40px]"
+  >
     <!-- Judul -->
     <h3
       class="text-xs font-extrabold uppercase tracking-[1.3px] text-[#A9E6B6]"

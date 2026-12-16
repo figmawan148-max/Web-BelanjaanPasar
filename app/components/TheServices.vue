@@ -46,7 +46,7 @@
           class="group relative overflow-hidden rounded-[28px] border border-white/10"
         >
           <img
-            src="/images/service-jastip.png"
+            src="/images/ngebelenjain.png"
             alt="Keranjang anyaman dan aneka sayuran segar di lapak pasar"
             class="aspect-[688/574] w-full bg-[#0e2518] object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -64,56 +64,33 @@
               Layanan titip belanja untuk bantu penuhi kebutuhan pasar sesuai
               daftar belanja yang kamu kirimkan.
             </p>
-            <a
-              href="#"
-              class="group/btn mt-6 inline-flex h-12 items-center justify-center gap-[10px] rounded-full bg-white px-6 text-[15px] font-bold text-[#0b1f14] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1faf38] hover:text-white hover:shadow-lg"
-            >
-              Jelajahi Layanan
-              <img
-                src="/icons/icon-arrow-jastip.svg"
-                alt=""
-                class="h-[18px] w-[18px] transition-transform duration-300 group-hover/btn:translate-x-1"
-              />
-            </a>
           </div>
         </div>
 
         <!-- Layanan 02: Jasa Kirim -->
         <div
-          v-reveal="100"
-          class="group overflow-hidden rounded-[24px] border border-white/100 shadow-[0_20px_45px_-20px_rgba(43,31,20,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-20px_rgba(43,31,20,0.35)]"
+          v-reveal
+          class="group relative overflow-hidden rounded-[28px] border border-white/10"
         >
-          <div class="relative overflow-hidden">
-            <img
-              src="/images/service-kirim-toko.png"
-              alt="Kurir mengantar pesanan dengan sepeda motor"
-              class="h-[260px] w-full bg-[#0e2518] object-cover transition-transform duration-700 group-hover:scale-105 md:h-[301px]"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f14] to-transparent"
-            ></div>
-          </div>
-          <div class="p-8">
-            <h3
-              class="mt-2 text-2xl font-extrabold text-[#131B2E] md:text-[32px]"
-            >
+          <img
+            src="/images/jasa-kirim.png"
+            alt="Keranjang anyaman dan aneka sayuran segar di lapak pasar"
+            class="aspect-[688/574] w-full bg-[#0e2518] object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#061209] via-[#061209]/60 via-45% to-transparent to-80%"
+          ></div>
+          <span
+            class="absolute right-6 top-6 font-['Plus_Jakarta_Sans']"
+          ></span>
+          <div class="absolute inset-x-0 bottom-0 p-9">
+            <h3 class="mt-4 text-3xl font-extrabold text-white md:text-4xl">
               Jasa Kirim
             </h3>
-            <p class="mt-3 max-w-[418px] text-[15px] text-[#131B2E]/80">
+            <p class="mt-3 max-w-[448px] text-base text-white/70">
               Layanan kirim pesanan langsung diantar ke alamat tujuan tanpa
               perlu repot keluar rumah.
             </p>
-            <a
-              href="#"
-              class="group/btn mt-7 inline-flex h-12 w-fit items-center justify-center gap-[10px] rounded-full px-6 text-[15px] font-bold text-[#131b2e] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_10px_30px_-5px_rgba(31,175,56,0.5)]"
-            >
-              Jelajahi Layanan
-              <img
-                src="/icons/icon-arrow-potong.svg"
-                alt=""
-                class="h-[18px] w-[18px] brightness-0 transition-transform duration-300 group-hover/btn:translate-x-1"
-              />
-            </a>
           </div>
         </div>
       </div>
