@@ -200,7 +200,7 @@ const socials = [
                 <img
                   :src="s.icon"
                   :alt="s.name"
-                  class="h-[18px] w-[18px] shrink-0 object-contain"
+                  class="h-[21px] w-[21px] shrink-0 object-contain"
                   loading="lazy"
                 />
               </a>

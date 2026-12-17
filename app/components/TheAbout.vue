@@ -47,7 +47,6 @@ const misiList = [
 
 // Tautan resmi toko aplikasi belum tersedia → arahkan ke halaman demo (sama seperti AppDownloadBlock).
 const googlePlayHref = "/app-demo?store=google-play&source=about";
-const appStoreHref = "/app-demo?store=app-store&source=about";
 
 const qrSrc = ref("");
 onMounted(async () => {
@@ -165,8 +164,6 @@ onMounted(async () => {
               aplikator.
             </p>
           </div>
-
-         
         </div>
       </div>
 

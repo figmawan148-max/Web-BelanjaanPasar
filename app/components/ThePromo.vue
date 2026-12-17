@@ -273,65 +273,6 @@ const countdown = computed(() => {
     </div>
 
     <!-- =====================================
-         SMART APP BANNER - MOBILE
-    ====================================== -->
-
-    <div
-      v-if="showSmartAppBanner"
-      class="smart-app-banner fixed inset-x-0 top-0 z-[70] flex h-[60px] box-border items-center gap-2.5 border-b border-white/10 bg-[#00250F] px-3 text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.4)] sm:hidden"
-    >
-      <!-- Icon aplikasi -->
-      <span
-        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1F6B3A] text-[#A9E6B6]"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          class="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="6.5" y="2" width="11" height="20" rx="2.5" />
-          <path d="M10 18.5h4" />
-        </svg>
-      </span>
-
-      <!-- Informasi -->
-      <div class="min-w-0 flex-1">
-        <p class="truncate text-[11px] font-extrabold leading-tight">
-          Belanja lebih praktis di aplikasi
-        </p>
-
-        <p class="mt-1 truncate text-[9.5px] text-white/65">
-          Jelajahi produk dan layanan kami
-        </p>
-      </div>
-
-      <!-- Tutup banner -->
-      <button
-        type="button"
-        aria-label="Tutup Smart App Banner"
-        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-        @click="showSmartAppBanner = false"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          class="h-4 w-4"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- =====================================
          PROMO CONTENT
     ====================================== -->
 

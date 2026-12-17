@@ -165,16 +165,6 @@
 import { ref } from "vue";
 
 // =====================================
-// SMART APP BANNER STATE
-// =====================================
-
-// Wajib sama dengan state di ThePromo.vue.
-const isSmartBannerVisible = useState(
-  "smart-app-banner-visible-v2",
-  () => true,
-);
-
-// =====================================
 // MOBILE NAVIGATION
 // =====================================
 
