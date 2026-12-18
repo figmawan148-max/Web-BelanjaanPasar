@@ -200,11 +200,10 @@ onBeforeUnmount(() => {
         ===================================== -->
 
         <div class="lg:col-span-6">
-
           <!-- Heading -->
           <h2
             v-reveal="80"
-            class="font-['Plus_Jakarta_Sans'] text-[clamp(5rem,4.5vw,3.25rem)] font-extrabold leading-[1.9] text-white"
+            class="font-['Plus_Jakarta_Sans'] text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.1] text-white"
           >
             Tentang
             <span class="font-semibold italic text-[#FFB040]"> Kami </span>
@@ -213,7 +212,7 @@ onBeforeUnmount(() => {
           <!-- Description -->
           <div
             v-reveal="160"
-            class="mt-6 space-y-4 font-['Plus_Jakarta_Sans'] text-base leading-relaxed text-white/80 md:text-lg"
+            class="mt-6 space-y-4 text-justify font-['Plus_Jakarta_Sans'] text-base leading-relaxed text-white/80 md:text-lg"
           >
             <p>
               Belanja kebutuhan sudah jadi bagian dari rutinitas sehari-hari.
@@ -344,7 +343,7 @@ onBeforeUnmount(() => {
             </span>
 
             <p
-              class="mt-5 font-['Plus_Jakarta_Sans'] text-2xl font-extrabold leading-snug md:text-[2.3rem]"
+              class="mt-5 text-left font-['Plus_Jakarta_Sans'] text-2xl font-extrabold leading-snug md:text-[2.3rem]"
             >
               Menjadi layanan belanja pasar yang terpercaya dengan menghadirkan
               produk segar,
