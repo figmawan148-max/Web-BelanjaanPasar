@@ -1,3 +1,4 @@
+
 <script setup lang="ts">
 // @ts-expect-error the runtime package is installed, but this project doesn't provide @types/qrcode
 import QRCode from "qrcode";
@@ -10,11 +11,10 @@ import QRCode from "qrcode";
  * 4. App Bridge CTA (Google Play, App Store, QR)
  */
 
-// TODO: ganti dengan foto asli pasar / tim (letakkan di public/images/).
-const PHOTO_SRC = "/images/about-pasar.jpg";
+// Gunakan file gambar yang benar-benar tersedia di public/images.
+const PHOTO_SRC = "/images/about-us.png";
 const PHOTO_ALT =
-  "Suasana belanja di Pasar Alfa Indah bersama pedagang Belanjaan Pasar";
-const photoOk = ref(true);
+  "Suasana Pasar Alfa Indah dan tim Belanjaan Pasar";
 
 const stats = [
   { value: "5", label: "Pendiri" },
@@ -45,15 +45,23 @@ const misiList = [
   "Mempermudah belanja pasar melalui layanan pemesanan online yang praktis.",
 ];
 
-// Tautan resmi toko aplikasi belum tersedia → arahkan ke halaman demo (sama seperti AppDownloadBlock).
+// Tautan resmi toko aplikasi belum tersedia → halaman demo.
 const googlePlayHref = "/app-demo?store=google-play&source=about";
 
 const qrSrc = ref("");
+
 onMounted(async () => {
   try {
     qrSrc.value = await QRCode.toDataURL(
       `${window.location.origin}/app-demo?source=about-qr`,
-      { margin: 1, width: 320, color: { dark: "#00250f", light: "#ffffff" } },
+      {
+        margin: 1,
+        width: 320,
+        color: {
+          dark: "#00250f",
+          light: "#ffffff",
+        },
+      },
     );
   } catch {
     qrSrc.value = "";
@@ -83,24 +91,17 @@ onMounted(async () => {
     <div class="mx-auto max-w-[1280px] px-5 md:px-10">
       <!-- ============ 1. BRAND STORY SPLIT-SCREEN ============ -->
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-        <!-- Foto autentik -->
+        <!-- Foto About Us -->
         <div v-reveal class="lg:col-span-6">
           <div
             class="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0b4d22] to-[#137A32] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] sm:aspect-[5/4] lg:aspect-[4/5]"
           >
             <img
-              v-if="photoOk"
               :src="PHOTO_SRC"
               :alt="PHOTO_ALT"
               loading="lazy"
-              class="h-full w-full object-cover"
-              @error="photoOk = false"
-            />
-            <!-- FOTO ABOUT US -->
-            <img
-              src="/images/about-us.png"
-              alt="Suasana Pasar Alfa Indah dan tim Belanjaan Pasar"
-              class="h-full w-full object-cover"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
             />
 
             <!-- Gradient overlay -->
@@ -121,8 +122,9 @@ onMounted(async () => {
             />
             <span
               class="font-['Plus_Jakarta_Sans'] text-xs font-bold uppercase tracking-[0.22em] text-[#a9e6b6]"
-              >Tentang Kami</span
             >
+              Tentang Kami
+            </span>
           </div>
 
           <h2
@@ -130,7 +132,9 @@ onMounted(async () => {
             class="font-['Plus_Jakarta_Sans'] text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.1] text-white"
           >
             Tentang
-            <span class="font-semibold italic text-[#ffb040]">Kami</span>
+            <span class="font-semibold italic text-[#ffb040]">
+              Kami
+            </span>
           </h2>
 
           <div
@@ -144,18 +148,27 @@ onMounted(async () => {
               situ muncul ide sederhana, bagaimana kalau urusan belanja pasar
               bisa dibuat lebih praktis?
             </p>
+
             <p>
               Ide inilah kemudian melahirkan
-              <strong class="font-bold text-white">Belanjaan Pasar</strong>.
+              <strong class="font-bold text-white">
+                Belanjaan Pasar
+              </strong>.
               Bersama
-              <strong class="font-bold text-white">lima orang pendiri</strong>
-              pada <strong class="font-bold text-white">Oktober 2026</strong>,
+              <strong class="font-bold text-white">
+                lima orang pendiri
+              </strong>
+              pada
+              <strong class="font-bold text-white">
+                Oktober 2026
+              </strong>,
               kami menghadirkan layanan untuk bantu penuhi kebutuhan
               sehari-hari. Namun, tujuan kami bukan hanya membuat belanja jadi
               lebih mudah. Kami juga melihat pedagang UMKM punya peluang untuk
               berkembang jika produk dan usaha mereka bisa menjangkau lebih
               banyak pelanggan melalui transaksi online.
             </p>
+
             <p>
               Melalui Belanjaan Pasar, kami tidak hanya memberikan kemudahan
               bagi pelanggan, tetapi juga membuka peluang yang saling
@@ -179,14 +192,16 @@ onMounted(async () => {
             >
               Visi
             </span>
+
             <p
               class="mt-5 font-['Plus_Jakarta_Sans'] text-2xl font-extrabold leading-snug md:text-[2.3rem]"
             >
               Menjadi layanan belanja pasar yang terpercaya dengan menghadirkan
               produk segar,
-              <span class="font-semibold italic text-[#137A32]"
-                >harga asli pasar</span
-              >, dan pengalaman belanja yang lebih mudah.
+              <span class="font-semibold italic text-[#137A32]">
+                harga asli pasar
+              </span>
+              , dan pengalaman belanja yang lebih mudah.
             </p>
           </div>
         </div>
@@ -201,8 +216,9 @@ onMounted(async () => {
             />
             <span
               class="font-['Plus_Jakarta_Sans'] text-xs font-bold uppercase tracking-[0.22em] text-[#a9e6b6]"
-              >Misi Kami</span
             >
+              Misi Kami
+            </span>
           </div>
 
           <ol class="space-y-3">
@@ -217,6 +233,7 @@ onMounted(async () => {
               >
                 {{ String(i + 1).padStart(2, "0") }}
               </span>
+
               <p
                 class="font-['Nunito'] text-[15px] leading-relaxed text-white/90 md:text-base"
               >

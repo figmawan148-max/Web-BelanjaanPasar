@@ -1,0 +1,39 @@
+
+:root {
+  /* Brand Colors */
+  --color-brand-950: #00250F;
+  --color-brand-800: #003D1A;
+  --color-brand-600: #00652C;
+  --color-brand-sage: #A9E6B6;
+  --color-brand-gold: #FFB040;
+
+  /* Background */
+  --color-page: #E6F8ED;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1FAF3;
+  --color-surface-dark: #00250F;
+
+  /* Text */
+  --color-text-primary: #131B2E;
+  --color-text-secondary: #647067;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border: #D7EBDD;
+  --color-border-strong: #A9D7B5;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+
+  /* Layout */
+  --container-max: 1280px;
+
+  /* Radius */
+  --radius-card: 24px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 30px rgba(0, 37, 15, 0.06);
+  --shadow-hover: 0 16px 40px rgba(0, 37, 15, 0.12);
+}
