@@ -18,7 +18,7 @@
         @click="closeMenu"
       >
         <span
-          class="flex h-9 w-9 items-center justify-center rounded-full bg-[#E6F8ED] transition-transform duration-300 group-hover:scale-110"
+          class="flex h-9 w-9 items-center justify-center transition-transform duration-300 group-hover:scale-110"
         >
           <img src="/icons/logo.svg" alt="" class="h-5 w-6" />
         </span>
