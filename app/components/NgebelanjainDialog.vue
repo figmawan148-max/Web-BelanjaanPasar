@@ -162,6 +162,11 @@
 </template>
 
 <script setup>
+import {
+  GOOGLE_PLAY_URL,
+  isAppAvailable,
+} from "~/utils/app-links";
+
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 
 const props = defineProps({
@@ -172,13 +177,11 @@ const emit = defineEmits(["update:modelValue"]);
 /* ---------- DATA DUMMY: ganti dengan link asli ---------- */
 // Smart link (satu link yang memilih: buka app / Play Store / App Store).
 // Dipakai untuk isi QR Code dan tombol di laptop/PC.
-const SMART_LINK = "https://belanjaanpasar.id/ngebelanjain";
+const SMART_LINK = "https://play.google.com/store/apps/details?id=com.brecise.app";
 // Deep link langsung ke halaman fitur Ngebelanjain di dalam aplikasi.
 const APP_DEEP_LINK = "belanjaanpasar://ngebelanjain";
 const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=id.belanjaanpasar.app";
-const APP_STORE_URL =
-  "https://apps.apple.com/id/app/belanjaan-pasar/id0000000000";
+  "https://play.google.com/store/apps/details?id=com.brecise.app";
 
 // Tampilan desktop = mouse (pointer halus) DAN lebar layar >= 768px.
 // Desktop: tampil QR Code, tombol "Buka Aplikasi" disembunyikan.

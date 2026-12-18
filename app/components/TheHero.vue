@@ -1,3 +1,13 @@
+<script setup>
+import {
+  GOOGLE_PLAY_URL,
+  isAppAvailable,
+} from "~/utils/app-links";
+
+const appAvailable = isAppAvailable;
+const googlePlayUrl = GOOGLE_PLAY_URL;
+</script>
+
 <template>
   <section
     class="relative overflow-hidden bg-[#E6FBED] px-6 pt-32 pb-8 md:px-14 md:pt-48 md:pb-10"

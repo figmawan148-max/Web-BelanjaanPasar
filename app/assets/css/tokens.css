@@ -1,39 +1,53 @@
 
 :root {
-  /* Brand Colors */
-  --color-brand-950: #00250F;
-  --color-brand-800: #003D1A;
-  --color-brand-600: #00652C;
-  --color-brand-sage: #A9E6B6;
-  --color-brand-gold: #FFB040;
+  /* Brand colors */
+  --bp-forest: #00250F;
+  --bp-forest-soft: #103D23;
+  --bp-green: #00652C;
+  --bp-green-light: #1F8A46;
+  --bp-lime: #A9E6B6;
+
+  /* Accent */
+  --bp-orange: #FF8A36;
+  --bp-orange-soft: #FFF0E3;
 
   /* Background */
-  --color-page: #E6F8ED;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #F1FAF3;
-  --color-surface-dark: #00250F;
+  --bp-bg: #E6F8ED;
+  --bp-cream: #F7F7ED;
+  --bp-white: #FFFFFF;
+  --bp-surface: #F0F7F1;
 
   /* Text */
-  --color-text-primary: #131B2E;
-  --color-text-secondary: #647067;
-  --color-text-inverse: #FFFFFF;
+  --bp-text: #163B25;
+  --bp-text-muted: #718174;
+  --bp-text-light: #FFFFFF;
 
-  /* Borders */
-  --color-border: #D7EBDD;
-  --color-border-strong: #A9D7B5;
+  /* Border */
+  --bp-border: #D5E6D9;
 
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  --font-display: "Fraunces", serif;
-
-  /* Layout */
-  --container-max: 1280px;
+  --bp-font-body: "Plus Jakarta Sans", sans-serif;
+  --bp-font-display: "Fraunces", serif;
 
   /* Radius */
-  --radius-card: 24px;
-  --radius-xl: 16px;
+  --bp-radius-sm: 12px;
+  --bp-radius-md: 20px;
+  --bp-radius-lg: 28px;
+  --bp-radius-xl: 40px;
 
-  /* Shadows */
-  --shadow-card: 0 8px 30px rgba(0, 37, 15, 0.06);
-  --shadow-hover: 0 16px 40px rgba(0, 37, 15, 0.12);
+  /* Layout */
+  --bp-container: 1280px;
+  --bp-section-space: 112px;
+
+  /* Motion */
+  --bp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bp-duration-fast: 200ms;
+  --bp-duration-normal: 400ms;
+  --bp-duration-slow: 650ms;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --bp-section-space: 72px;
+  }
 }

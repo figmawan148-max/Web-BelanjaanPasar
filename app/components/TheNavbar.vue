@@ -1,8 +1,9 @@
+
 <template>
   <header
     :class="[
-      'fixed left-0 right-0 z-50 w-full px-4 transition-[top] duration-200 md:top-5 md:px-8',
-      isSmartBannerVisible ? 'top-[68px]' : 'top-4',
+      'fixed left-0 right-0 z-50 w-full px-4',
+      isSmartBannerVisible ? 'top-[25px]' : 'top-4',
     ]"
     @keydown.esc="closeMenu"
   >
@@ -98,11 +99,38 @@
           </svg>
         </button>
 
-        <!-- Download Button -->
+        <!-- =====================================
+             DOWNLOAD BUTTON
+             GOOGLE PLAY STORE
+        ====================================== -->
+
+        <!-- Aplikasi tersedia -->
         <a
-          href="#"
-          aria-label="Download Aplikasi Belanjaan Pasar"
+          v-if="appAvailable"
+          :href="googlePlayUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Download Aplikasi Belanjaan Pasar di Google Play Store"
           class="group flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#137a32] to-[#00652c] px-3 py-[10px] text-[13.5px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(19,122,50,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-6px_rgba(19,122,50,0.6)] sm:px-5"
+          @click="closeMenu"
+        >
+          <img
+            src="/icons/icon-download.svg"
+            alt=""
+            class="h-[18px] w-[18px] brightness-0 invert"
+          />
+
+          <span class="hidden sm:inline">Download Disini</span>
+        </a>
+
+        <!-- Aplikasi belum tersedia -->
+        <button
+          v-else
+          type="button"
+          disabled
+          aria-label="Aplikasi Belanjaan Pasar segera hadir"
+          title="Aplikasi Belanjaan Pasar segera hadir"
+          class="flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#137a32] to-[#00652c] px-3 py-[10px] text-[13.5px] font-bold text-white opacity-75 shadow-[0_8px_20px_-6px_rgba(19,122,50,0.3)] sm:px-5"
         >
           <img
             src="/icons/icon-download.svg"
@@ -111,7 +139,7 @@
           />
 
           <span class="hidden sm:inline">Aplikasi Segera Hadir</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -163,6 +191,27 @@
 
 <script setup>
 import { ref } from "vue";
+
+import {
+  GOOGLE_PLAY_URL,
+  isAppAvailable,
+} from "~/utils/app-links";
+
+// =====================================
+// GOOGLE PLAY STORE
+// =====================================
+
+const appAvailable = isAppAvailable;
+const googlePlayUrl = GOOGLE_PLAY_URL;
+
+// =====================================
+// SMART APP BANNER STATE
+// =====================================
+
+const isSmartBannerVisible = useState(
+  "smart-app-banner-visible-v2",
+  () => true,
+);
 
 // =====================================
 // MOBILE NAVIGATION
