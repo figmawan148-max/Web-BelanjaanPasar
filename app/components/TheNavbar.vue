@@ -24,7 +24,7 @@
           <img src="/icons/logo.svg" alt="" class="h-5 w-6" />
         </span>
 
-        <span class="font-['Nunito'] text-[16px] font-extrabold text-[#131b2e]">
+        <span class="font-['Plus_Jakarta_Sans'] text-[16px] font-extrabold text-[#131b2e]">
           Belanjaan Pasar
         </span>
       </a>

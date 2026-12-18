@@ -413,7 +413,7 @@ const countdown = computed(() => {
             </span>
 
             <div class="relative">
-              <h3 class="font-['Nunito'] text-2xl font-extrabold">
+              <h3 class="font-['Plus_Jakarta_Sans'] text-2xl font-extrabold">
                 Ngebelanjain
               </h3>
 
