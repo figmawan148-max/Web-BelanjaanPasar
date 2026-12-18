@@ -1,6 +1,6 @@
 <template>
   <section
-    class="relative overflow-hidden bg-[#E6FBED] px-6 pt-32 pb-20 md:px-14 md:pt-48 md:pb-28"
+    class="relative overflow-hidden bg-[#E6FBED] px-6 pt-32 pb-8 md:px-14 md:pt-48 md:pb-10"
   >
     <img
       src="/images/leaf-decor-overlay.png"
