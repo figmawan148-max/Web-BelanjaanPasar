@@ -1,0 +1,86 @@
+/* =================================
+   BELANJAAN PASAR
+   PREMIUM DESIGN TOKENS
+================================= */
+
+:root {
+  /* BRAND COLORS */
+  --color-brand-950: #092a1b;
+  --color-brand-800: #1f6b3a;
+  --color-brand-600: #348451;
+  --color-brand-sage: #a7c7ae;
+  --color-brand-gold: #c6a56b;
+
+  /* RGB CHANNELS FOR TAILWIND OPACITY */
+  --rgb-brand-primary: 31 107 58;
+  --rgb-brand-dark: 9 42 27;
+  --rgb-brand-sage: 167 199 174;
+
+  /* SURFACE */
+  --color-page: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2ec;
+  --color-surface-dark: #092a1b;
+
+  /* TEXT */
+  --color-text-primary: #17231b;
+  --color-text-secondary: #68736b;
+  --color-text-inverse: #ffffff;
+
+  /* BORDER */
+  --color-border: #e4e9e2;
+  --color-border-strong: #cbd5ca;
+
+  /* TYPOGRAPHY */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+
+  /* CONTAINER */
+  --container-max: 1280px;
+
+  /* SPACING */
+  --section-space: clamp(64px, 8vw, 112px);
+  --page-gutter: clamp(20px, 4vw, 48px);
+
+  /* BORDER RADIUS */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-card: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  /* SHADOW */
+  --shadow-card: 0 8px 30px rgb(9 42 27 / 5%);
+
+  --shadow-hover: 0 16px 40px rgb(9 42 27 / 10%);
+
+  /* MOTION */
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* GLOBAL BASE */
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-page);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-brand-sage);
+  color: var(--color-brand-950);
+}

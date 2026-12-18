@@ -270,6 +270,20 @@ const keyOf = (row, i) => `${row}-${i}`;
 const isActive = (row, i) => active.value?.key === keyOf(row, i);
 
 /* =========================================
+   PREVIEW POSITION
+========================================= */
+
+const previewStyle = computed(() => ({
+  left: pos.value.left + "px",
+
+  ...(pos.value.placement === "top"
+    ? { bottom: pos.value.bottom + "px" }
+    : { top: pos.value.top + "px" }),
+
+  "--mq-shift": pos.value.placement === "top" ? "8px" : "-8px",
+}));
+
+/* =========================================
    SHOW PREVIEW
 ========================================= */
 
@@ -288,30 +302,6 @@ function show(el, item, row, i) {
   );
 
   const arrow = Math.min(Math.max(cx - left, 22), PREVIEW_W - 22);
-
-  // Tampilkan di atas pill.
-  // Jika ruang di atas kurang, tampilkan di bawah.
-  pos.value =
-    r.top > 250
-      ? {
-          left,
-          arrow,
-          placement: "top",
-          bottom: window.innerHeight - r.top + GAP,
-          top: 0,
-        }
-      : {
-          left,
-          arrow,
-          placement: "bottom",
-          top: r.bottom + GAP,
-          bottom: 0,
-        };
-
-  active.value = {
-    item,
-    key: keyOf(row, i),
-  };
 }
 
 /* =========================================
