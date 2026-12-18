@@ -1,21 +1,17 @@
 <template>
-  <div class="min-h-screen bg-page text-text-primary">
+  <div class="bg-[#e6f8ed]">
     <TheNavbar />
-
-    <main>
-      <TheHero />
-      <TheVisitorActivity :delay="100" />
-      <TheMarquee />
-      <TheProducts />
-      <TheFeatures />
-      <TheServices />
-      <TheHowToOrder />
-      <ThePromo />
-      <TheAbout />
-      <TheFaq />
-      <TheContact />
-    </main>
-
+    <TheHero />
+    <TheVisitorActivity :delay="100" />
+    <TheMarquee />
+    <TheProducts />
+    <TheFeatures />
+    <TheServices />
+    <TheHowToOrder />
+    <ThePromo />
+    <TheAbout />
+    <TheFaq />
+    <TheContact />
     <TheFooter />
   </div>
 </template>
