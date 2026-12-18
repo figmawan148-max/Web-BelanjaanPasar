@@ -1,7 +1,14 @@
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
+
 export default defineNuxtConfig({
   modules: ["@nuxtjs/tailwindcss"],
 
-  css: ["~/app/assets/css/tokens.css", "~/app/assets/css/animations.css"],
+  // Global CSS
+  css: [
+    "~/assets/css/tokens.css",
+    "~/assets/css/animations.css",
+  ],
 
   app: {
     head: {
