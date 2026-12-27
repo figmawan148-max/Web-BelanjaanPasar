@@ -1,187 +1,342 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
-// =====================================
-// WHATSAPP BELANJAAN PASAR
-// =====================================
-
-const WHATSAPP_NUMBER = "6288901187261";
-
-const waLink = (text) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+import { GOOGLE_PLAY_URL, isAppAvailable } from "~/utils/app-links";
 
 // =====================================
-// WEB-TO-APP DEMO
+// APP LINK
 // =====================================
 
-const APP_DEMO_URL = "/app-demo";
+const appAvailable = Boolean(
+  isAppAvailable &&
+  typeof GOOGLE_PLAY_URL === "string" &&
+  GOOGLE_PLAY_URL.trim().length > 0,
+);
 
-const SMART_BANNER_URL = `${APP_DEMO_URL}?source=smart-banner`;
+const googlePlayUrl = GOOGLE_PLAY_URL;
 
-// Ganti dengan link halaman voucher jika sudah tersedia.
-const VOUCHER_URL = "#";
+// Mempertahankan state Smart App Banner
+// yang digunakan bersama oleh TheNavbar.vue.
+useState("smart-app-banner-visible-v2", () => true);
 
 // =====================================
-// FORMAT HARGA
+// CAMPAIGN PREVIEW CONFIGURATION
+// =====================================
+
+// true  = tampilkan campaign dummy untuk preview.
+// false = tampilkan mode Keunggulan Layanan.
+//
+// Saat campaign aktual sudah tersedia, ganti data dummy
+// dengan data dari backend/database.
+
+const USE_DUMMY_CAMPAIGN_PREVIEW = false;
+
+// =====================================
+// DUMMY CAMPAIGN DATA
+// =====================================
+
+// SELURUH DATA DI BAWAH INI HANYA SIMULASI.
+// Bukan informasi promo, harga, atau stok aktual.
+
+const demoCampaign = {
+  status: "preview",
+  isDemo: true,
+
+  name: "Flash Sale Produk Pilihan",
+
+  benefit:
+    "Harga spesial untuk pilihan produk kebutuhan dapur selama periode campaign.",
+
+  startsAt: "2026-12-20T00:00:00+07:00",
+  endsAt: "2026-12-27T23:59:59+07:00",
+
+  products: [
+    {
+      id: 1,
+      name: "Ati Ampela Ayam Besar",
+      image: "/images/ati-ampela.png",
+      normalPrice: 30000,
+      salePrice: 27000,
+      stock: 10,
+    },
+    {
+      id: 2,
+      name: "Ayam Kampung Biang",
+      image: "/images/ayam-kampung-biang.png",
+      normalPrice: 220000,
+      salePrice: 209000,
+      stock: 8,
+    },
+    {
+      id: 3,
+      name: "Fillet Paha / Boneless Paha / BLP",
+      image: "/images/fillet-paha.png",
+      normalPrice: 260000,
+      salePrice: 249000,
+      stock: 12,
+    },
+    {
+      id: 4,
+      name: "Ayam Pejantan Ukuran Kecil",
+      image: "/images/ayam-pejantan.png",
+      normalPrice: 100000,
+      salePrice: 89000,
+      stock: 6,
+    },
+  ],
+
+  terms: [
+    "Periode promo berlangsung sesuai tanggal yang tercantum pada campaign.",
+    "Harga promo hanya berlaku untuk produk yang terdaftar dalam campaign.",
+    "Promo mengikuti ketersediaan stok produk.",
+    "Pemesanan dan konfirmasi penawaran dilakukan melalui aplikasi Belanjaan Pasar.",
+  ],
+};
+
+// Pilih data campaign yang akan ditampilkan.
+const campaign = USE_DUMMY_CAMPAIGN_PREVIEW ? demoCampaign : null;
+
+// =====================================
+// CAMPAIGN DATE VALIDATION
+// =====================================
+
+const now = ref(0);
+
+const parseCampaignDate = (value) => {
+  if (typeof value !== "string") return null;
+
+  // Tanggal harus memiliki zona waktu eksplisit.
+  // Contoh: 2026-12-20T00:00:00+07:00
+
+  const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value);
+
+  if (!hasTimezone) return null;
+
+  const timestamp = Date.parse(value);
+
+  return Number.isFinite(timestamp) ? timestamp : null;
+};
+
+const campaignStart = computed(() => parseCampaignDate(campaign?.startsAt));
+
+const campaignEnd = computed(() => parseCampaignDate(campaign?.endsAt));
+
+// =====================================
+// CAMPAIGN PRODUCT VALIDATION
+// =====================================
+
+const campaignProducts = computed(() => {
+  if (!Array.isArray(campaign?.products)) {
+    return [];
+  }
+
+  return campaign.products.filter((product) => {
+    if (!product || typeof product !== "object") {
+      return false;
+    }
+
+    const normalPrice = Number(product.normalPrice);
+    const salePrice = Number(product.salePrice);
+    const stock = Number(product.stock);
+
+    const validIdentity =
+      product.id !== undefined &&
+      product.id !== null &&
+      typeof product.name === "string" &&
+      product.name.trim().length > 0 &&
+      typeof product.image === "string" &&
+      product.image.trim().length > 0;
+
+    const validPrice =
+      Number.isFinite(normalPrice) &&
+      normalPrice > 0 &&
+      Number.isFinite(salePrice) &&
+      salePrice > 0 &&
+      salePrice < normalPrice;
+
+    const validStock = Number.isFinite(stock) && stock > 0;
+
+    return validIdentity && validPrice && validStock;
+  });
+});
+
+// =====================================
+// CAMPAIGN TERMS VALIDATION
+// =====================================
+
+const campaignTerms = computed(() => {
+  if (!Array.isArray(campaign?.terms)) {
+    return [];
+  }
+
+  return campaign.terms.filter(
+    (term) => typeof term === "string" && term.trim().length > 0,
+  );
+});
+
+// =====================================
+// CAMPAIGN STATUS
+// =====================================
+
+const isCampaignActive = computed(() => {
+  if (!campaign || now.value <= 0) {
+    return false;
+  }
+
+  const validCampaignInformation =
+    typeof campaign.name === "string" &&
+    campaign.name.trim().length > 0 &&
+    typeof campaign.benefit === "string" &&
+    campaign.benefit.trim().length > 0;
+
+  const validCampaignContent =
+    campaignProducts.value.length > 0 &&
+    campaignTerms.value.length > 0;
+
+  const validCampaignPeriod =
+    campaignStart.value !== null &&
+    campaignEnd.value !== null &&
+    campaignEnd.value > campaignStart.value;
+
+  // MODE PREVIEW:
+  // Selalu tampil selama data dummy valid.
+  // Tidak terikat periode tanggal.
+  if (
+    USE_DUMMY_CAMPAIGN_PREVIEW &&
+    campaign.isDemo === true &&
+    campaign.status === "preview"
+  ) {
+    return (
+      validCampaignInformation &&
+      validCampaignContent
+    );
+  }
+
+  // MODE PRODUKSI:
+  // Hanya campaign aktual yang published
+  // dan masih berada dalam periode berlaku.
+  const isPublishedCampaign =
+    campaign.status === "published" &&
+    campaign.isDemo !== true;
+
+  return (
+    isPublishedCampaign &&
+    validCampaignInformation &&
+    validCampaignContent &&
+    validCampaignPeriod &&
+    now.value >= campaignStart.value &&
+    now.value < campaignEnd.value
+  );
+});
+
+// Campaign simulasi tidak boleh mengarah ke store.
+// Campaign aktual baru dapat aktif jika link aplikasi tersedia.
+
+const campaignCtaAvailable = computed(
+  () => appAvailable && isCampaignActive.value && campaign?.isDemo !== true,
+);
+
+// =====================================
+// CAMPAIGN DATE FORMATTING
+// =====================================
+
+const formatCampaignDate = (value) => {
+  const timestamp = parseCampaignDate(value);
+
+  if (timestamp === null) return "-";
+
+  const formatted = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(timestamp));
+
+  return `${formatted} WIB`;
+};
+
+// =====================================
+// CAMPAIGN COUNTDOWN
+// =====================================
+
+const remaining = computed(() => {
+  if (!isCampaignActive.value || campaignEnd.value === null) {
+    return 0;
+  }
+
+  return Math.max(0, campaignEnd.value - now.value);
+});
+
+const countdown = computed(() => {
+  const totalSeconds = Math.floor(remaining.value / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+  const seconds = totalSeconds % 60;
+
+  const pad = (value) => String(value).padStart(2, "0");
+
+  return [
+    {
+      label: "Hari",
+      value: pad(days),
+    },
+    {
+      label: "Jam",
+      value: pad(hours),
+    },
+    {
+      label: "Menit",
+      value: pad(minutes),
+    },
+    {
+      label: "Detik",
+      value: pad(seconds),
+    },
+  ];
+});
+
+// =====================================
+// PRICE FORMAT
 // =====================================
 
 const rupiah = (number) => `Rp ${Number(number).toLocaleString("id-ID")}`;
 
-// =====================================
-// DESKTOP ANNOUNCEMENT BAR
-// =====================================
+const discountPercentage = (product) => {
+  const normalPrice = Number(product.normalPrice);
+  const salePrice = Number(product.salePrice);
 
-// State khusus announcement desktop.
-// Tidak mengendalikan konten promo utama.
-
-const showDesktopAnnouncement = ref(true);
-
-// =====================================
-// SMART APP BANNER - MOBILE
-// =====================================
-
-// State global agar TheNavbar.vue dapat membaca
-// apakah Smart App Banner sedang ditampilkan.
-
-const showSmartAppBanner = useState("smart-app-banner-visible-v2", () => true);
-
-// =====================================
-// ANNOUNCEMENT DATA
-// =====================================
-
-const announcements = [
-  "Antar ke rumah radius 7 km dari Pasar Alfa Indah",
-  "Pesan lewat aplikasi atau WhatsApp",
-  "Bayar dengan Transfer BCA, QRIS, atau COD",
-  "Flash sale hari ini, stok terbatas!",
-];
-
-// =====================================
-// FLASH SALE
-// =====================================
-
-// null = berakhir setiap tengah malam.
-// Untuk jadwal tetap, isi tanggal ISO dengan zona waktu WIB.
-// Contoh: '2026-12-31T23:59:59+07:00'
-
-const FLASH_SALE_END = null;
-
-// Data produk mengikuti desain Figma.
-// Harga dan diskon menggunakan nilai yang ditampilkan pada desain.
-
-const flashProducts = [
-  {
-    id: 1,
-    name: "Ati Ampela Ayam Besar",
-    image: "/images/ati-ampela.png",
-    rating: "4.9",
-    price: 30000,
-    salePrice: 27000,
-    discount: 10,
-  },
-  {
-    id: 2,
-    name: "Ayam Kampung Biang",
-    image: "/images/ayam-kampung-biang.png",
-    rating: "4.9",
-    price: 220000,
-    salePrice: 209000,
-    discount: 5,
-  },
-  {
-    id: 3,
-    name: "Fillet Paha / Boneless Paha / BLP",
-    image: "/images/fillet-paha.png",
-    rating: "4.9",
-    price: 260000,
-    salePrice: 249000,
-    discount: 5,
-  },
-  {
-    id: 4,
-    name: "Ayam Pejantan Ukuran Kecil",
-    image: "/images/ayam-pejantan.png",
-    rating: "4.9",
-    price: 100000,
-    salePrice: 89000,
-    discount: 10,
-  },
-];
-
-// =====================================
-// COUNTDOWN
-// =====================================
-
-const endOfToday = () => {
-  const date = new Date();
-  date.setHours(23, 59, 59, 999);
-
-  return date.getTime();
+  return Math.round(((normalPrice - salePrice) / normalPrice) * 100);
 };
 
-const getFlashSaleEnd = () => {
-  if (!FLASH_SALE_END) {
-    return endOfToday();
-  }
-
-  const parsedDate = new Date(FLASH_SALE_END).getTime();
-
-  return Number.isFinite(parsedDate) ? parsedDate : endOfToday();
-};
-
-const now = ref(0);
-const flashEnd = ref(0);
+// =====================================
+// CAMPAIGN TIMER
+// =====================================
 
 let timer = null;
 
 onMounted(() => {
   now.value = Date.now();
-  flashEnd.value = getFlashSaleEnd();
 
-  timer = setInterval(() => {
-    now.value = Date.now();
-
-    // Reset countdown setiap hari jika menggunakan jadwal otomatis.
-    if (!FLASH_SALE_END && now.value >= flashEnd.value) {
-      flashEnd.value = endOfToday();
-    }
-  }, 1000);
-});
-
-onBeforeUnmount(() => {
-  if (timer) {
-    clearInterval(timer);
-    timer = null;
+  if (campaign) {
+    timer = setInterval(() => {
+      now.value = Date.now();
+    }, 1000);
   }
 });
 
-const remaining = computed(() => {
-  return Math.max(0, flashEnd.value - now.value);
-});
-
-const isEnded = computed(() => {
-  return flashEnd.value > 0 && remaining.value === 0;
-});
-
-const pad = (number) => String(number).padStart(2, "0");
-
-const countdown = computed(() => {
-  const totalSeconds = Math.floor(remaining.value / 1000);
-
-  return [
-    {
-      label: "Jam",
-      value: pad(Math.floor(totalSeconds / 3600)),
-    },
-    {
-      label: "Menit",
-      value: pad(Math.floor((totalSeconds % 3600) / 60)),
-    },
-    {
-      label: "Detik",
-      value: pad(totalSeconds % 60),
-    },
-  ];
+onBeforeUnmount(() => {
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
 });
 </script>
 
@@ -191,87 +346,331 @@ const countdown = computed(() => {
   ====================================== -->
 
   <section id="promo" class="relative overflow-clip bg-[#E6F8ED]">
-    <!-- =====================================
-         PROMO CONTENT
-    ====================================== -->
-
     <div class="relative px-5 py-20 md:px-10">
-      <!-- Dekorasi -->
+      <!-- DEKORASI -->
       <div
         class="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[#1faf38]/15 blur-[130px]"
       ></div>
 
       <div class="relative mx-auto max-w-[1280px]">
         <!-- =====================================
-             SECTION HEADER
+             MODE 1: CAMPAIGN AKTIF
         ====================================== -->
 
-        <div v-reveal class="flex flex-col items-center text-center">
-          <h2
-            class="font-['Plus_Jakarta_Sans'] text-3xl font-extrabold leading-[1.1] text-[#131B2E] md:text-[48px]"
-          >
-            Promo Kami Bulan Ini,<br />
+        <template v-if="isCampaignActive">
+          <!-- SECTION HEADER -->
+          <div v-reveal class="flex flex-col items-center text-center">
+            <h2
+              class="font-['Plus_Jakarta_Sans'] text-3xl font-extrabold leading-[1.1] text-[#131B2E] md:text-[48px]"
+            >
+              Promo Kami Bulan Ini,<br />
 
-            <span class="font-semibold italic text-[#00652c]">
-              Di Belanjaan Pasar
-            </span>
-          </h2>
+              <span class="font-semibold italic text-[#00652c]">
+                Di Belanjaan Pasar
+              </span>
+            </h2>
 
-          <p class="mt-3 max-w-[480px] text-base text-[#131B2E]/60">
-            Nikmati penawaran terbaru dan flash sale untuk kebutuhan dapur Anda
-            setiap hari.
-          </p>
-        </div>
+            <p class="mt-3 max-w-[480px] text-base text-[#131B2E]/60">
+              Nikmati penawaran terbaru dan flash sale untuk kebutuhan dapur
+              Anda setiap hari.
+            </p>
+          </div>
 
-        <!-- =====================================
-             BENTO PROMO GRID
-        ====================================== -->
-
-        <div
-          class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:auto-rows-[260px] lg:grid-cols-4"
-        >
           <!-- =====================================
-               A. PROMO UTAMA
+               CAMPAIGN HERO / BANNER
           ====================================== -->
 
           <article
-            v-reveal="0"
-            class="relative min-h-[440px] overflow-hidden rounded-[28px] bg-white shadow-[0_20px_50px_-24px_rgba(0,101,44,0.35)] md:col-span-2 lg:row-span-2"
+            v-reveal="100"
+            class="relative mt-12 overflow-hidden rounded-[28px] border border-white/10 p-6 md:p-10"
+            style="
+              background-image:
+                radial-gradient(
+                  ellipse at 90% 0%,
+                  rgba(255, 176, 64, 0.22) 0%,
+                  rgba(255, 176, 64, 0) 55%
+                ),
+                radial-gradient(
+                  ellipse at 0% 100%,
+                  rgba(31, 175, 56, 0.28) 0%,
+                  rgba(31, 175, 56, 0) 60%
+                ),
+                linear-gradient(153deg, #00250f 0%, #003d1a 45%, #00652c 125%);
+            "
           >
+            <!-- TWIBBON DECORATION -->
             <img
               src="/images/twibbon.png"
               alt=""
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+              class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-[0.16]"
             />
 
             <div
-              class="relative z-10 flex h-full flex-col items-center justify-center px-10 py-20 text-center md:px-20 lg:py-16"
+              class="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_auto] lg:items-center"
             >
-              <span
-                class="rounded-full bg-[#E6F8ED] px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wider text-[#00652c]"
+              <!-- INFORMASI CAMPAIGN -->
+              <div>
+                <!-- CAMPAIGN STATUS -->
+                <div
+                  class="inline-flex items-center gap-2 rounded-full border border-[#A9E6B6]/30 bg-[#A9E6B6]/15 px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#A9E6B6]"
+                >
+                  <span class="h-2 w-2 rounded-full bg-[#A9E6B6]"></span>
+
+                  {{
+                    campaign.isDemo
+                      ? "Preview Campaign · Data Simulasi"
+                      : "Campaign Aktif"
+                  }}
+                </div>
+
+                <!-- CAMPAIGN NAME -->
+                <h3
+                  class="mt-6 max-w-[700px] font-['Plus_Jakarta_Sans'] text-3xl font-extrabold leading-[1.1] text-[#FAF9F5] md:text-[48px]"
+                >
+                  {{ campaign.name }}
+                </h3>
+
+                <!-- MAIN BENEFIT -->
+                <p
+                  class="mt-4 max-w-[620px] text-[17px] leading-relaxed text-[#A9E6B6] md:text-[19px]"
+                >
+                  {{ campaign.benefit }}
+                </p>
+
+                <!-- CAMPAIGN PERIOD -->
+                <div class="mt-7">
+                  <p
+                    class="text-[11px] font-bold uppercase tracking-[2px] text-[#A9E6B6]/70"
+                  >
+                    Masa Berlaku
+                  </p>
+
+                  <p
+                    class="mt-2 text-sm font-semibold leading-relaxed text-[#FAF9F5] md:text-base"
+                  >
+                    {{ formatCampaignDate(campaign.startsAt) }}
+
+                    <span class="mx-1 text-[#A9E6B6]"> — </span>
+
+                    {{ formatCampaignDate(campaign.endsAt) }}
+                  </p>
+
+                  <p
+                    v-if="campaign.isDemo"
+                    class="mt-2 text-[11px] leading-relaxed text-[#FAF9F5]/55"
+                  >
+                    Tanggal dan penawaran ini hanya untuk simulasi tampilan,
+                    bukan promo aktual.
+                  </p>
+                </div>
+              </div>
+
+              <!-- COUNTDOWN -->
+              <div
+                class="rounded-[22px] border border-white/10 bg-white/[0.08] p-5 backdrop-blur-md lg:min-w-[300px]"
               >
-                Promo Utama
-              </span>
+                <p
+                  class="text-center text-[12px] font-bold uppercase tracking-wider text-[#A9E6B6]"
+                >
+                  Berakhir Dalam
+                </p>
 
-              <h3
-                class="mt-4 text-3xl font-extrabold leading-[1.1] text-[#131B2E] md:text-[40px]"
+                <div class="mt-4 grid grid-cols-4 gap-2">
+                  <div
+                    v-for="unit in countdown"
+                    :key="unit.label"
+                    class="flex min-w-0 flex-col items-center rounded-xl border border-white/10 bg-white/10 px-1 py-3"
+                  >
+                    <span
+                      class="font-mono text-xl font-extrabold leading-none tabular-nums text-white sm:text-2xl"
+                    >
+                      {{ unit.value }}
+                    </span>
+
+                    <span
+                      class="mt-2 text-[9px] uppercase tracking-wider text-white/55"
+                    >
+                      {{ unit.label }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CAMPAIGN CTA -->
+            <div class="relative z-10 mt-8 border-t border-white/15 pt-6">
+              <!-- APLIKASI TERSEDIA DAN CAMPAIGN AKTUAL -->
+              <a
+                v-if="campaignCtaAvailable"
+                :href="googlePlayUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Lihat penawaran campaign di aplikasi Belanjaan Pasar"
+                class="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[#A9E6B6] px-6 py-3 text-[14px] font-bold text-[#003D1A] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_10px_25px_-8px_rgba(0,0,0,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Gratis Ongkir<br />
+                Lihat Penawaran di Aplikasi
 
-                <span class="font-semibold italic text-[#00652c]">
-                  Pesanan Pertama
-                </span>
-              </h3>
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
 
-              <p class="mt-3 max-w-[340px] text-[14.5px] text-[#131B2E]/65">
-                Dapatkan poin untuk tukarkan voucher promonya di aplikasi
-                Belanjaan Pasar.
+              <!-- PREVIEW ATAU APLIKASI BELUM TERSEDIA -->
+              <button
+                v-else
+                type="button"
+                disabled
+                aria-label="Penawaran aplikasi belum tersedia"
+                :title="
+                  campaign.isDemo
+                    ? 'Data campaign hanya simulasi'
+                    : 'Aplikasi Belanjaan Pasar segera hadir'
+                "
+                class="inline-flex min-h-12 cursor-not-allowed items-center gap-3 rounded-full bg-[#A9E6B6] px-6 py-3 text-[14px] font-bold text-[#003D1A] opacity-75"
+              >
+                Lihat Penawaran di Aplikasi
+
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- =====================================
+               CAMPAIGN PRODUCTS
+          ====================================== -->
+
+          <div v-reveal="200" class="mt-12">
+            <!-- PRODUCT HEADER -->
+            <div
+              class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+            >
+              <div>
+                <p
+                  class="text-[12px] font-bold uppercase tracking-[2px] text-[#1F6B3A]"
+                >
+                  Produk Pilihan
+                </p>
+
+                <h3
+                  class="mt-2 font-['Plus_Jakarta_Sans'] text-2xl font-extrabold text-[#131B2E] md:text-[32px]"
+                >
+                  Produk dalam Campaign
+                </h3>
+              </div>
+
+              <p class="text-[13px] text-[#131B2E]/55">
+                Harga mengikuti ketentuan campaign.
               </p>
+            </div>
 
-              <NuxtLink
-                :to="VOUCHER_URL"
-                class="group/btn mt-5 inline-flex items-center gap-2 rounded-full bg-[#00652c] px-7 py-3 text-[14.5px] font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#1faf38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1faf38]"
+            <!-- PRODUCT GRID -->
+            <ul
+              class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              <li v-for="product in campaignProducts" :key="product.id">
+                <article
+                  class="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E8EDE9] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_35px_-16px_rgba(0,37,15,0.3)]"
+                >
+                  <!-- PRODUCT IMAGE -->
+                  <div
+                    class="relative mx-auto aspect-square w-full overflow-hidden rounded-xl bg-[#F6FAF6]"
+                  >
+                    <!-- TWIBBON -->
+                    <img
+                      src="/images/twibbon.png"
+                      alt=""
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-fill"
+                    />
+
+                    <!-- PRODUCT -->
+                    <img
+                      :src="product.image"
+                      :alt="product.name"
+                      class="absolute inset-0 z-20 h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      @error="$event.target.style.display = 'none'"
+                    />
+
+                    <!-- DISCOUNT BADGE -->
+                    <span
+                      class="absolute left-3 top-3 z-30 rounded-md bg-[#FFE1E3] px-2.5 py-1.5 text-[11px] font-bold text-[#E75B65]"
+                    >
+                      Diskon {{ discountPercentage(product) }}%
+                    </span>
+                  </div>
+
+                  <!-- PRODUCT INFORMATION -->
+                  <div class="mt-4 flex flex-1 flex-col">
+                    <h4
+                      class="line-clamp-2 min-h-[40px] text-[14px] font-bold leading-snug text-[#131B2E]"
+                    >
+                      {{ product.name }}
+                    </h4>
+
+                    <!-- SALE PRICE -->
+                    <div class="mt-3">
+                      <p
+                        class="font-['Plus_Jakarta_Sans'] text-[20px] font-extrabold leading-tight text-[#1FAF38]"
+                      >
+                        {{ rupiah(product.salePrice) }}
+                      </p>
+
+                      <p
+                        class="mt-1 text-[12px] text-[#131B2E]/45 line-through"
+                      >
+                        {{ rupiah(product.normalPrice) }}
+                      </p>
+                    </div>
+
+                    <!-- SAVING -->
+                    <p class="mt-3 text-[12px] font-semibold text-[#1FAF38]">
+                      Hemat
+                      {{
+                        rupiah(
+                          Number(product.normalPrice) -
+                            Number(product.salePrice),
+                        )
+                      }}
+                    </p>
+                  </div>
+                </article>
+              </li>
+            </ul>
+          </div>
+
+          <!-- =====================================
+               TERMS AND CONDITIONS
+          ====================================== -->
+
+          <div
+            v-reveal="300"
+            class="mt-8 rounded-[22px] border border-[#1faf38]/15 bg-white p-6 md:p-8"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F8ED] text-[#00652c]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -283,387 +682,283 @@ const countdown = computed(() => {
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path
-                    d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4V8z"
-                  />
-                  <path d="M14 6v12" stroke-dasharray="2 2.5" />
+                  <path d="M8 6h13M8 12h13M8 18h13" />
+                  <path d="M3 6h.01M3 12h.01M3 18h.01" />
                 </svg>
-
-                <span class="font-semibold"> Aplikasi Segera Hadir </span>
-              </NuxtLink>
-            </div>
-          </article>
-
-          <!-- =====================================
-               B. PENAWARAN TERBARU
-          ====================================== -->
-
-          <article
-            v-reveal="100"
-            class="relative flex flex-col overflow-hidden rounded-[28px] border border-white/10 md:col-span-2 md:flex-row"
-            style="
-              background-image:
-                radial-gradient(
-                  ellipse at 88% 46%,
-                  rgba(255, 176, 64, 0.22) 0%,
-                  rgba(255, 176, 64, 0) 60%
-                ),
-                radial-gradient(
-                  ellipse at 2% 100%,
-                  rgba(31, 175, 56, 0.28) 0%,
-                  rgba(31, 175, 56, 0) 60%
-                ),
-                linear-gradient(153deg, #00250f 0%, #003d1a 45%, #00652c 125%);
-            "
-          >
-            <!-- Kiri: Info Promo -->
-            <div
-              class="flex flex-[1.1] flex-col justify-center px-8 py-8 md:px-9 md:py-0"
-            >
-              <p
-                class="flex items-center gap-3 text-sm font-bold uppercase text-[#A9E6B6]"
-              >
-                <img src="/icons/vector-line.svg" alt="" class="w-[26px]" />
-
-                Penawaran Terbaru
-              </p>
+              </span>
 
               <h3
-                class="mt-3 text-2xl font-extrabold leading-[1.15] text-[#FAF9F5] lg:text-[30px]"
+                class="font-['Plus_Jakarta_Sans'] text-xl font-extrabold text-[#131B2E]"
               >
-                Stok Dapur Lengkap,<br />
-
-                <span class="font-semibold italic text-[#A9E6B6]">
-                  Harga Lebih Hemat
-                </span>
+                Syarat dan Ketentuan
               </h3>
-
-              <p class="mt-2 text-[14px] text-[#FAF9F5]/80">
-                Beragam produk pilihan dengan harga spesial minggu ini.
-              </p>
             </div>
 
-            <!-- Garis pemisah + notch -->
-            <div class="relative hidden w-px md:block">
+            <ul class="mt-5 space-y-3">
+              <li
+                v-for="(term, index) in campaignTerms"
+                :key="index"
+                class="flex items-start gap-3 text-[13.5px] leading-relaxed text-[#131B2E]/70"
+              >
+                <span
+                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1FAF38]"
+                ></span>
+
+                {{ term }}
+              </li>
+            </ul>
+
+            <p
+              v-if="campaign.isDemo"
+              class="mt-5 border-t border-[#1faf38]/10 pt-4 text-[11px] leading-relaxed text-[#131B2E]/45"
+            >
+              Catatan: Seluruh produk, harga, diskon, tanggal, dan ketentuan
+              pada tampilan ini adalah data simulasi untuk preview desain.
+            </p>
+          </div>
+        </template>
+
+        <!-- =====================================
+             MODE 2: KEUNGGULAN LAYANAN
+        ====================================== -->
+
+        <template v-else>
+          <!-- SECTION HEADER -->
+          <div v-reveal class="flex flex-col items-center text-center">
+            <p
+              class="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[3px] text-[#1F6B3A]"
+            >
+              <span class="h-px w-5 bg-[#A67C3D]"></span>
+              Keunggulan Layanan
+              <span class="h-px w-5 bg-[#A67C3D]"></span>
+            </p>
+
+            <h2
+              class="mt-4 font-['Plus_Jakarta_Sans'] text-3xl font-extrabold leading-[1.1] text-[#131B2E] md:text-[48px]"
+            >
+              Ngebelanjain & Antar<br />
+
+              <span class="font-semibold italic text-[#00652c]">
+                Sampai Rumah
+              </span>
+            </h2>
+
+            <p class="mt-3 max-w-[480px] text-base text-[#131B2E]/60">
+              Titip daftar belanja, kami pilihkan produk terbaik.
+            </p>
+          </div>
+
+          <!-- =====================================
+               SERVICE BENTO GRID
+          ====================================== -->
+
+          <div
+            class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
+          >
+            <!-- A. NGEBELANJAIN -->
+            <article
+              v-reveal="0"
+              class="group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1faf38] to-[#00652c] p-7 text-white md:col-span-2"
+            >
               <div
-                class="absolute inset-y-6 left-0 border-l-2 border-dashed border-white/15"
+                class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/15 blur-2xl transition-transform duration-500 group-hover:scale-125"
               ></div>
 
               <span
-                class="absolute left-1/2 top-0 z-10 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6F8ED]"
-              ></span>
-
-              <span
-                class="absolute bottom-0 left-1/2 z-10 h-7 w-7 -translate-x-1/2 translate-y-1/2 rounded-full bg-[#E6F8ED]"
-              ></span>
-            </div>
-
-            <div
-              class="mx-8 block h-px border-t-2 border-dashed border-white/15 md:hidden"
-            ></div>
-
-            <!-- Kanan: Foto -->
-            <div class="group relative flex-1 overflow-hidden p-4">
-              <div
-                class="relative h-full w-full overflow-hidden rounded-[20px] bg-[#003d1a]"
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20"
               >
-                <img
-                  src="/images/penawaran-terbaru.png"
-                  alt="Penawaran terbaru Belanjaan Pasar"
-                  class="h-[200px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-105 md:h-full"
-                  loading="lazy"
-                  @error="$event.target.style.display = 'none'"
-                />
-
-                <div
-                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f14]/10 to-transparent"
-                ></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- =====================================
-               C. NGEBELANJAIN
-          ====================================== -->
-
-          <article
-            v-reveal="200"
-            class="group relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1faf38] to-[#00652c] p-6 text-white"
-          >
-            <div
-              class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl transition-transform duration-500 group-hover:scale-125"
-            ></div>
-
-            <span
-              class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                class="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 7h12l1 13H5L6 7z" />
-                <path d="M9 7a3 3 0 016 0" />
-              </svg>
-            </span>
-
-            <div class="relative">
-              <h3 class="font-['Plus_Jakarta_Sans'] text-2xl font-extrabold">
-                Ngebelanjain
-              </h3>
-
-              <p class="mt-1.5 text-[14px] leading-relaxed text-white/85">
-                Titip daftar belanja, kami pilihkan produk terbaik.
-              </p>
-
-              <a
-                :href="
-                  waLink(
-                    'Halo Belanjaan Pasar, saya ingin menggunakan layanan Ngebelanjain.',
-                  )
-                "
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold underline-offset-4 hover:underline"
-              >
-                Titip Sekarang
-
                 <svg
                   viewBox="0 0 24 24"
-                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  class="h-6 w-6"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2.2"
+                  stroke-width="1.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
+                  <path d="M6 7h12l1 13H5L6 7z" />
+                  <path d="M9 7a3 3 0 016 0" />
                 </svg>
-              </a>
-            </div>
-          </article>
+              </span>
+
+              <div class="relative mt-8">
+                <h3
+                  class="font-['Plus_Jakarta_Sans'] text-2xl font-extrabold md:text-[30px]"
+                >
+                  Ngebelanjain
+                </h3>
+
+                <p
+                  class="mt-2 max-w-[390px] text-[14px] leading-relaxed text-white/85"
+                >
+                  Titip daftar belanja, kami pilihkan produk terbaik.
+                </p>
+              </div>
+            </article>
+
+            <!-- B. JANGKAUAN ANTAR -->
+            <article
+              v-reveal="100"
+              class="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[28px] border border-[#1faf38]/15 bg-white p-7"
+            >
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F8ED] text-[#00652c]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h11v9H3z" />
+                  <path d="M14 9h4l3 3v3h-7z" />
+                  <path d="M5.5 17.5a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0z" />
+                  <path d="M15.5 17.5a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0z" />
+                </svg>
+              </span>
+
+              <div>
+                <h3
+                  class="font-['Plus_Jakarta_Sans'] text-[26px] font-extrabold leading-tight text-[#131B2E]"
+                >
+                  Jarak Maksimal
+                </h3>
+                <span
+                  class="font-['Plus_Jakarta_Sans'] text-[26px] font-extrabold text-[#00652c]"
+                >
+                  7 km
+                </span>
+
+                <h3 class="mt-3 text-[16px] font-bold text-[#131B2E]">
+                  Antar sampai rumah
+                </h3>
+
+                <p class="mt-2 text-[12px] leading-relaxed text-[#131B2E]/55">
+                  Antar ke rumah radius 7 km dari Pasar Alfa Indah.
+                </p>
+              </div>
+            </article>
+
+            <!-- C. METODE PEMBAYARAN -->
+            <article
+              v-reveal="200"
+              class="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[28px] border border-[#1faf38]/15 bg-white p-7"
+            >
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F8ED] text-[#00652c]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2.5" y="5" width="19" height="14" rx="2" />
+                  <path d="M2.5 10h19" />
+                  <path d="M6 15h4" />
+                </svg>
+              </span>
+
+              <div>
+                <h3
+                  class="font-['Plus_Jakarta_Sans'] text-[23px] font-extrabold leading-tight text-[#131B2E]"
+                >
+                  Pilihan Pembayaran
+                </h3>
+
+                <p class="mt-3 text-[13px] leading-relaxed text-[#131B2E]/65">
+                  Bayar dengan Transfer BCA, QRIS, atau COD.
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center gap-5">
+                  <img
+                    src="/icons/icons-bca.svg"
+                    alt="BCA"
+                    class="h-17 w-auto max-w-[68px] object-contain"
+                  />
+
+                  <img
+                    src="/icons/icons-qris.svg"
+                    alt="QRIS"
+                    class="h-17 w-auto max-w-[68px] object-contain"
+                  />
+
+                  <img
+                    src="/icons/icons-cod.svg"
+                    alt="QRIS"
+                    class="h-17 w-auto max-w-[68px] object-contain"
+                  />
+                </div>
+              </div>
+            </article>
+          </div>
 
           <!-- =====================================
-               D. JANGKAUAN ANTAR
+               ORDER INFORMATION
           ====================================== -->
 
-          <article
+          <div
             v-reveal="300"
-            class="relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-[28px] border border-[#1faf38]/15 bg-white p-6"
+            class="mt-6 flex flex-col items-center justify-between gap-5 rounded-[24px] border border-[#1faf38]/15 bg-white p-6 text-center sm:flex-row sm:text-left md:px-8"
           >
-            <span
-              class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F8ED] text-[#00652c]"
+            <div>
+              <h3
+                class="font-['Plus_Jakarta_Sans'] text-lg font-extrabold text-[#131B2E]"
+              >
+                Pesan lewat aplikasi Belanjaan Pasar
+              </h3>
+
+              <p class="mt-1 text-[13px] text-[#131B2E]/55">
+                Nikmati kemudahan memenuhi kebutuhan belanja harian melalui
+                aplikasi.
+              </p>
+            </div>
+
+            <!-- APLIKASI TERSEDIA -->
+            <a
+              v-if="appAvailable"
+              :href="googlePlayUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[13px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1faf38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1faf38] focus-visible:ring-offset-2"
             >
+              Buka Aplikasi
+
               <svg
                 viewBox="0 0 24 24"
-                class="h-6 w-6"
+                class="h-4 w-4"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
+                stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path d="M3 6h11v9H3z" />
-                <path d="M14 9h4l3 3v3h-7z" />
-                <path d="M5.5 17.5a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0z" />
-                <path d="M15.5 17.5a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0z" />
+                <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </span>
+            </a>
 
-            <div>
-              <p
-                class="font-['Plus_Jakarta_Sans'] text-[28px] font-extrabold leading-tight text-[#000000] sm:text-[32px]"
-              >
-                Jarak Maksimal
-
-                <span class="text-[#00652c]/80"> 7 km </span>
-              </p>
-
-              <h3 class="mt-2 text-[16px] font-bold text-[#131B2E]">
-                Antar sampai rumah
-              </h3>
-            </div>
-          </article>
-        </div>
-
-        <!-- =====================================
-             FLASH SALE
-        ====================================== -->
-
-        <div
-          id="flash-sale"
-          v-reveal
-          class="relative mt-4 overflow-hidden rounded-[28px] border border-white/10 p-6 md:mt-6 md:p-10"
-          style="
-            background-image:
-              radial-gradient(
-                ellipse at 90% 0%,
-                rgba(255, 176, 64, 0.22) 0%,
-                rgba(255, 176, 64, 0) 55%
-              ),
-              radial-gradient(
-                ellipse at 0% 100%,
-                rgba(31, 175, 56, 0.28) 0%,
-                rgba(31, 175, 56, 0) 60%
-              ),
-              linear-gradient(153deg, #00250f 0%, #003d1a 45%, #00652c 125%);
-          "
-        >
-          <!-- FLASH SALE HEADER -->
-          <div
-            class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center"
-          >
-            <div>
-              <h3
-                class="font-['Plus_Jakarta_Sans'] text-2xl font-extrabold text-[#FAF9F5] md:text-[32px]"
-              >
-                Flash Sale
-              </h3>
-
-              <p class="mt-1 text-[14px] text-[#FAF9F5]/70">
-                Harga spesial, stok terbatas.
-              </p>
-            </div>
-
-            <!-- Countdown -->
-            <div
-              class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3"
+            <!-- APLIKASI BELUM TERSEDIA -->
+            <button
+              v-else
+              type="button"
+              disabled
+              title="Aplikasi Belanjaan Pasar segera hadir"
+              class="inline-flex min-h-11 shrink-0 cursor-not-allowed items-center justify-center gap-2 rounded-full bg-[#00652c] px-6 py-3 text-[13px] font-bold text-white opacity-75"
             >
-              <p class="text-[13px] font-semibold text-[#A9E6B6]">
-                {{ isEnded ? "Flash sale telah berakhir" : "Berakhir dalam" }}
-              </p>
-
-              <div class="flex items-center gap-2" role="timer" aria-live="off">
-                <template v-for="(unit, i) in countdown" :key="unit.label">
-                  <span v-if="i > 0" class="font-bold text-white/40"> : </span>
-
-                  <div
-                    class="flex min-w-[58px] flex-col items-center rounded-xl border border-white/10 bg-white/10 px-3 py-2"
-                  >
-                    <span
-                      class="font-mono text-[22px] font-extrabold leading-none tabular-nums text-white"
-                    >
-                      {{ unit.value }}
-                    </span>
-
-                    <span
-                      class="mt-1 text-[10px] uppercase tracking-wider text-white/55"
-                    >
-                      {{ unit.label }}
-                    </span>
-                  </div>
-                </template>
-              </div>
-            </div>
+              Aplikasi Segera Hadir
+            </button>
           </div>
-
-          <!-- =====================================
-               FLASH SALE PRODUCT CARDS
-          ====================================== -->
-
-          <ul
-            class="-mx-2 mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-2 pb-3 md:mx-0 md:justify-center lg:grid lg:grid-cols-2 lg:justify-items-center lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-4"
-          >
-            <li
-              v-for="p in flashProducts"
-              :key="p.id"
-              class="w-[280px] shrink-0 snap-start lg:w-full lg:max-w-[300px] xl:max-w-none"
-            >
-              <article
-                class="group flex h-[340px] w-full flex-col overflow-hidden rounded-2xl border border-[#E8EDE9] bg-white p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_35px_-16px_rgba(0,37,15,0.3)]"
-              >
-                <!-- TWIBBON + PRODUCT IMAGE -->
-                <div
-                  class="relative mx-auto h-[210px] w-[210px] shrink-0 overflow-hidden rounded-xl bg-white"
-                >
-                  <!-- Twibbon -->
-                  <img
-                    src="/images/twibbon.png"
-                    alt=""
-                    aria-hidden="true"
-                    class="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-fill"
-                  />
-
-                  <!-- Product Image -->
-                  <img
-                    :src="p.image"
-                    :alt="p.name"
-                    class="absolute inset-0 z-20 h-full w-full object-contain p-1 pt-1 transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    @error="$event.target.style.display = 'none'"
-                  />
-                </div>
-
-                <!-- PRODUCT INFORMATION -->
-                <div class="mt-2 flex min-h-0 flex-1 flex-col px-1">
-                  <!-- Product Name + Rating -->
-                  <div class="flex min-h-[38px] items-start gap-2">
-                    <h4
-                      class="line-clamp-2 min-w-0 flex-1 text-[13px] font-bold leading-snug text-[#131B2E]"
-                    >
-                      {{ p.name }}
-                    </h4>
-
-                    <div
-                      class="flex shrink-0 items-center gap-0.5 pt-0.5 text-[12px] font-semibold text-[#131B2E]"
-                      :aria-label="`Rating ${p.rating} dari 5`"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        class="h-3.5 w-3.5 text-[#FFC83D]"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 2.5l2.9 5.88 6.49.94-4.69 4.57 1.11 6.46L12 17.3l-5.81 3.05 1.11-6.46-4.69-4.57 6.49-.94L12 2.5z"
-                        />
-                      </svg>
-
-                      {{ p.rating }}
-                    </div>
-                  </div>
-
-                  <!-- Sale Price + Discount -->
-                  <div class="mt-2 flex items-center justify-between gap-2">
-                    <span
-                      class="whitespace-nowrap font-['Plus_Jakarta_Sans'] text-[18px] font-extrabold leading-tight text-[#1FAF38]"
-                    >
-                      {{ rupiah(p.salePrice) }}
-                    </span>
-
-                    <span
-                      class="shrink-0 whitespace-nowrap rounded-md bg-[#FFE1E3] px-2 py-1 text-[10px] font-semibold leading-none text-[#E75B65]"
-                    >
-                      Diskon {{ p.discount }}%
-                    </span>
-                  </div>
-
-                  <!-- Original Price + Savings -->
-                  <div class="mt-2 flex items-center justify-between gap-2">
-                    <span
-                      class="whitespace-nowrap text-[12px] text-[#131B2E]/45 line-through"
-                    >
-                      {{ rupiah(p.price) }}
-                    </span>
-
-                    <span
-                      class="whitespace-nowrap text-[11.5px] font-medium text-[#1FAF38]"
-                    >
-                      Hemat {{ rupiah(p.price - p.salePrice) }}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            </li>
-          </ul>
-        </div>
+        </template>
       </div>
     </div>
   </section>
@@ -671,42 +966,17 @@ const countdown = computed(() => {
 
 <style scoped>
 /* =====================================
-   DESKTOP ANNOUNCEMENT MARQUEE
-===================================== */
-
-.promo-marquee-track {
-  animation: promo-marquee 30s linear infinite;
-}
-
-.promo-marquee:hover .promo-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes promo-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* =====================================
-   SMART APP BANNER
-===================================== */
-
-.smart-app-banner {
-  box-sizing: border-box;
-}
-
-/* =====================================
    REDUCED MOTION
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .promo-marquee-track {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>

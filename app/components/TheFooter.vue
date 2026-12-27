@@ -63,7 +63,7 @@ const contacts = [
   },
   {
     label: "Jam Operasional",
-    value: "Setiap hari, 06.00–10.00 WIB",
+    value: "Setiap hari, 06.00–12.00 WIB",
   },
 ];
 

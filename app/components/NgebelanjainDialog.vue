@@ -177,11 +177,11 @@ const emit = defineEmits(["update:modelValue"]);
 /* ---------- DATA DUMMY: ganti dengan link asli ---------- */
 // Smart link (satu link yang memilih: buka app / Play Store / App Store).
 // Dipakai untuk isi QR Code dan tombol di laptop/PC.
-const SMART_LINK = "https://play.google.com/store/apps/details?id=com.brecise.app";
+const SMART_LINK = "Aplikasi Segera Hadir";
 // Deep link langsung ke halaman fitur Ngebelanjain di dalam aplikasi.
 const APP_DEEP_LINK = "belanjaanpasar://ngebelanjain";
 const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.brecise.app";
+  "";
 
 // Tampilan desktop = mouse (pointer halus) DAN lebar layar >= 768px.
 // Desktop: tampil QR Code, tombol "Buka Aplikasi" disembunyikan.

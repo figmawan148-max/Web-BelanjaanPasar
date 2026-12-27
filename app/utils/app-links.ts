@@ -7,7 +7,7 @@
  * di Google Play Store.
  */
 
-export const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.brecise.app";
+export const GOOGLE_PLAY_URL = "";
 
 export const isAppAvailable =
   GOOGLE_PLAY_URL.trim().length > 0;

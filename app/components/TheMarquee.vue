@@ -1,3 +1,364 @@
+
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import {
+  GOOGLE_PLAY_URL,
+  isAppAvailable,
+} from "~/utils/app-links";
+
+// =========================================
+// APP LINK
+// =========================================
+
+const appAvailable = Boolean(
+  isAppAvailable && GOOGLE_PLAY_URL.trim().length > 0,
+);
+
+const catalogHref = appAvailable
+  ? GOOGLE_PLAY_URL
+  : "/app-demo?store=google-play&source=marquee";
+
+// =========================================
+// SHARED CATEGORY NAVIGATION
+// =========================================
+
+const categoryNavigation = useState(
+  "belanjaan-pasar-category-navigation",
+  () => ({
+    category: "",
+    requestId: 0,
+  }),
+);
+
+// =========================================
+// MARQUEE DATA + CATEGORY MAPPING
+// =========================================
+
+const items = [
+  {
+    label: "Ngebelanjain",
+    emoji: "🛒",
+    image: "/images/marquee/ngebelanjain.jpg",
+    desc: "Layanan bantuan belanja kebutuhan pasar dengan lebih praktis.",
+    targetSection: "#cara-pesan",
+  },
+  {
+    label: "Aneka Sayuran",
+    emoji: "🥬",
+    image: "/images/marquee/sayuran.jpg",
+    desc: "Berbagai pilihan sayuran segar untuk kebutuhan masakan sehari-hari.",
+    targetCategory: "Sayuran Segar",
+  },
+  {
+    label: "Sembako",
+    emoji: "🌾",
+    image: "/images/marquee/sembako.jpg",
+    desc: "Kebutuhan pokok untuk melengkapi persediaan dapur.",
+    targetCategory: "Sembako",
+  },
+  {
+    label: "Aneka Bumbu",
+    emoji: "🧄",
+    image: "/images/marquee/bumbu.jpg",
+    desc: "Aneka bumbu dapur untuk melengkapi masakan.",
+    targetCategory: "Bumbu",
+  },
+  {
+    label: "Buah Segar",
+    emoji: "🍉",
+    image: "/images/marquee/buah.jpg",
+    desc: "Pilihan buah segar untuk kebutuhan nutrisi keluarga.",
+    targetCategory: "Buah Segar",
+  },
+  {
+    label: "Daging Segar",
+    emoji: "🥩",
+    image: "/images/marquee/daging.jpg",
+    desc: "Pilihan daging sapi segar untuk berbagai kebutuhan masakan.",
+    targetCategory: "Daging Sapi",
+  },
+  {
+    label: "Ikan Segar",
+    emoji: "🐟",
+    image: "/images/marquee/ikan.jpg",
+    desc: "Aneka ikan segar untuk melengkapi menu harian.",
+    targetCategory: "Ikan Segar",
+  },
+  {
+    label: "Ayam Segar",
+    emoji: "🐔",
+    image: "/images/marquee/ayam.jpg",
+    desc: "Pilihan ayam segar untuk kebutuhan lauk sehari-hari.",
+    targetCategory: "Unggas",
+  },
+  {
+    label: "Partingan Ayam",
+    emoji: "🍗",
+    image: "/images/marquee/partingan-ayam.jpg",
+    desc: "Berbagai potongan ayam sesuai kebutuhan memasak.",
+    targetCategory: "Partingan",
+  },
+  {
+    label: "Bebek Segar",
+    emoji: "🦆",
+    image: "/images/marquee/bebek.jpg",
+    desc: "Pilihan bebek segar untuk hidangan keluarga.",
+    targetCategory: "Unggas",
+  },
+  {
+    label: "Jajanan Pasar",
+    emoji: "🍡",
+    image: "/images/marquee/jajanan-pasar.jpg",
+    desc: "Aneka jajanan tradisional dengan cita rasa khas.",
+    targetCategory: "Jajanan Pasar",
+  },
+  {
+    label: "Frozen Food",
+    emoji: "❄️",
+    image: "/images/marquee/frozen-food.jpg",
+    desc: "Aneka makanan beku yang praktis disajikan.",
+    targetCategory: "Frozen Food",
+  },
+  {
+    label: "Kebutuhan Harian",
+    emoji: "🧺",
+    image: "/images/marquee/kebutuhan-harian.jpg",
+    desc: "Berbagai bahan pokok untuk melengkapi kebutuhan rumah tangga.",
+    targetCategory: "Sembako",
+  },
+];
+
+// =========================================
+// CATEGORY CLICK NAVIGATION
+// =========================================
+
+function scrollToTarget(selector) {
+  if (!import.meta.client) return;
+
+  document.querySelector(selector)?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+}
+
+function selectItem(item, row) {
+  // Hanya baris pertama yang dapat melakukan navigasi.
+  if (row !== 1) return;
+
+  hide();
+
+  // Item yang memiliki kategori produk.
+  if (item.targetCategory) {
+    const currentRequest = categoryNavigation.value;
+
+    categoryNavigation.value = {
+      category: item.targetCategory,
+      requestId: (currentRequest?.requestId ?? 0) + 1,
+    };
+
+    scrollToTarget("#produk");
+    return;
+  }
+
+  // Ngebelanjain diarahkan ke cara pemesanan.
+  if (item.targetSection) {
+    scrollToTarget(item.targetSection);
+  }
+}
+
+// =========================================
+// HOVER PREVIEW CONFIGURATION
+// =========================================
+
+const PREVIEW_W = 240;
+const PREVIEW_H = 220;
+const EDGE = 12;
+const GAP = 14;
+
+const active = ref(null);
+
+const pos = ref({
+  left: 0,
+  top: 0,
+  bottom: 0,
+  arrow: PREVIEW_W / 2,
+  placement: "top",
+});
+
+let hideTimer = null;
+
+// =========================================
+// ACTIVE ITEM
+// =========================================
+
+const keyOf = (row, i) => `${row}-${i}`;
+
+const isActive = (row, i) =>
+  active.value?.key === keyOf(row, i);
+
+// =========================================
+// PREVIEW POSITION
+// =========================================
+
+const previewStyle = computed(() => ({
+  left: pos.value.left + "px",
+
+  ...(pos.value.placement === "top"
+    ? { bottom: pos.value.bottom + "px" }
+    : { top: pos.value.top + "px" }),
+
+  "--mq-shift":
+    pos.value.placement === "top" ? "8px" : "-8px",
+}));
+
+// =========================================
+// SHOW PREVIEW
+// =========================================
+
+function show(el, item, row, i) {
+  clearTimeout(hideTimer);
+
+  if (!el || !import.meta.client) return;
+
+  const r = el.getBoundingClientRect();
+
+  const cx = r.left + r.width / 2;
+
+  const maxLeft = Math.max(
+    EDGE,
+    window.innerWidth - PREVIEW_W - EDGE,
+  );
+
+  const left = Math.min(
+    Math.max(cx - PREVIEW_W / 2, EDGE),
+    maxLeft,
+  );
+
+  const arrow = Math.min(
+    Math.max(cx - left, 22),
+    PREVIEW_W - 22,
+  );
+
+  const spaceAbove = r.top;
+  const spaceBelow = window.innerHeight - r.bottom;
+
+  const canShowAbove =
+    spaceAbove >= PREVIEW_H + GAP + EDGE;
+
+  const canShowBelow =
+    spaceBelow >= PREVIEW_H + GAP + EDGE;
+
+  const placement =
+    canShowAbove || !canShowBelow ? "top" : "bottom";
+
+  pos.value = {
+    left,
+    top: r.bottom + GAP,
+    bottom: window.innerHeight - r.top + GAP,
+    arrow,
+    placement,
+  };
+
+  active.value = {
+    key: keyOf(row, i),
+    item,
+  };
+}
+
+// =========================================
+// HIDE PREVIEW
+// =========================================
+
+function hide() {
+  clearTimeout(hideTimer);
+  active.value = null;
+}
+
+// =========================================
+// DELAYED HIDE
+// =========================================
+
+function hideSoon() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hide, 120);
+}
+
+// =========================================
+// POINTER EVENTS
+// =========================================
+
+function onEnter(e, item, row, i) {
+  if (e.pointerType === "mouse") {
+    show(e.currentTarget, item, row, i);
+  }
+}
+
+function onLeave(e) {
+  if (e.pointerType === "mouse") {
+    hideSoon();
+  }
+}
+
+// =========================================
+// KEYBOARD FOCUS
+// =========================================
+
+function onFocus(e, item, row, i) {
+  if (e.currentTarget.matches(":focus-visible")) {
+    show(e.currentTarget, item, row, i);
+  }
+}
+
+// =========================================
+// CLICK OUTSIDE
+// =========================================
+
+function onDocPointerDown(e) {
+  if (!e.target.closest?.(".mq-pill")) {
+    hide();
+  }
+}
+
+// =========================================
+// ESCAPE KEY
+// =========================================
+
+function onKey(e) {
+  if (e.key === "Escape") {
+    hide();
+  }
+}
+
+// =========================================
+// LIFECYCLE
+// =========================================
+
+onMounted(() => {
+  document.addEventListener("pointerdown", onDocPointerDown);
+  document.addEventListener("keydown", onKey);
+
+  window.addEventListener("scroll", hide, {
+    passive: true,
+  });
+
+  window.addEventListener("resize", hide);
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(hideTimer);
+
+  document.removeEventListener(
+    "pointerdown",
+    onDocPointerDown,
+  );
+
+  document.removeEventListener("keydown", onKey);
+
+  window.removeEventListener("scroll", hide);
+  window.removeEventListener("resize", hide);
+});
+</script>
+
 <template>
   <section
     aria-label="Kategori produk Belanjaan Pasar"
@@ -49,18 +410,24 @@
             :class="{ 'mq-dup': row === 2 }"
             :aria-hidden="row === 2"
           >
-            <li v-for="(item, i) in items" :key="item.label" class="shrink-0">
-              <!--
-                Tombol hanya untuk interaksi preview.
-                Tidak memiliki fungsi navigasi ketika diklik.
-              -->
+            <li
+              v-for="(item, i) in items"
+              :key="item.label"
+              class="shrink-0"
+            >
               <button
                 type="button"
+                :disabled="row === 2"
                 :tabindex="row === 2 ? -1 : 0"
-                :aria-describedby="isActive(row, i) ? 'mq-preview' : undefined"
-                class="mq-pill flex items-center gap-3 whitespace-nowrap rounded-full border py-2 pl-2 pr-6 text-lg tracking-[-0.3px] transition-all duration-200 hover:border-white hover:bg-white hover:text-[#00652c] hover:shadow-[0_10px_24px_-10px_rgba(0,37,15,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                :aria-label="`Lihat ${item.label}`"
+                :aria-describedby="
+                  isActive(row, i) ? 'mq-preview' : undefined
+                "
+                class="mq-pill flex items-center gap-3 whitespace-nowrap rounded-full border py-2 pl-2 pr-6 text-lg tracking-[-0.3px] transition-all duration-200 hover:border-white hover:bg-white hover:text-[#00652c] hover:shadow-[0_10px_24px_-10px_rgba(0,37,15,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-default"
                 :class="[
-                  i % 2 === 0 ? 'font-extrabold' : 'font-semibold italic',
+                  i % 2 === 0
+                    ? 'font-extrabold'
+                    : 'font-semibold italic',
 
                   isActive(row, i)
                     ? 'border-white bg-white text-[#00652c] shadow-[0_10px_24px_-10px_rgba(0,37,15,0.55)]'
@@ -71,11 +438,11 @@
                           : 'border-[#a9e6b6]/30',
                       ],
                 ]"
-                @pointerdown="lastPointer = $event.pointerType"
                 @pointerenter="onEnter($event, item, row, i)"
                 @pointerleave="onLeave($event)"
                 @focus="onFocus($event, item, row, i)"
                 @blur="hide"
+                @click="selectItem(item, row)"
               >
                 <!-- Mini Thumbnail -->
                 <span
@@ -126,7 +493,10 @@
             <div
               class="relative flex h-[132px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#E6F8ED] to-[#c9efd6]"
             >
-              <span class="text-[64px] leading-none" aria-hidden="true">
+              <span
+                class="text-[64px] leading-none"
+                aria-hidden="true"
+              >
                 {{ active.item.emoji }}
               </span>
 
@@ -147,7 +517,9 @@
                 {{ active.item.label }}
               </p>
 
-              <p class="mt-1 text-[13px] leading-relaxed text-[#131B2E]/65">
+              <p
+                class="mt-1 text-[13px] leading-relaxed text-[#131B2E]/65"
+              >
                 {{ active.item.desc }}
               </p>
             </div>
@@ -159,241 +531,17 @@
             class="absolute -bottom-1.5 h-3 w-3 -translate-x-1/2 rotate-45 rounded-[2px] bg-white"
             :style="{ left: pos.arrow + 'px' }"
           ></span>
+
+          <span
+            v-else
+            class="absolute -top-1.5 h-3 w-3 -translate-x-1/2 rotate-45 rounded-[2px] bg-white"
+            :style="{ left: pos.arrow + 'px' }"
+          ></span>
         </div>
       </Transition>
     </Teleport>
   </section>
 </template>
-
-<script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-
-/* =========================================
-   MARQUEE DATA
-========================================= */
-
-const items = [
-  {
-    label: "Ngebelanjain",
-    emoji: "🛒",
-    image: "/images/marquee/ngebelanjain.jpg",
-  },
-  {
-    label: "Aneka Sayuran",
-    emoji: "🥬",
-    image: "/images/marquee/sayuran.jpg",
-  },
-  {
-    label: "Sembako",
-    emoji: "🌾",
-    image: "/images/marquee/sembako.jpg",
-  },
-  {
-    label: "Aneka Bumbu",
-    emoji: "🧄",
-    image: "/images/marquee/bumbu.jpg",
-  },
-  {
-    label: "Buah Segar",
-    emoji: "🍉",
-    image: "/images/marquee/buah.jpg",
-  },
-  {
-    label: "Daging Segar",
-    emoji: "🥩",
-    image: "/images/marquee/daging.jpg",
-  },
-  {
-    label: "Ikan Segar",
-    emoji: "🐟",
-    image: "/images/marquee/ikan.jpg",
-  },
-  {
-    label: "Ayam Segar",
-    emoji: "🐔",
-    image: "/images/marquee/ayam.jpg",
-  },
-  {
-    label: "Partingan Ayam",
-    emoji: "🍗",
-    image: "/images/marquee/partingan-ayam.jpg",
-  },
-  {
-    label: "Bebek Segar",
-    emoji: "🦆",
-    image: "/images/marquee/bebek.jpg",
-  },
-  {
-    label: "Jajanan Pasar",
-    emoji: "🍡",
-    image: "/images/marquee/jajanan-pasar.jpg",
-  },
-  {
-    label: "Frozen Food",
-    emoji: "❄️",
-    image: "/images/marquee/frozen-food.jpg",
-  },
-  {
-    label: "Kebutuhan Harian",
-    emoji: "🧺",
-    image: "/images/marquee/kebutuhan-harian.jpg",
-  },
-];
-
-/* =========================================
-   HOVER PREVIEW CONFIGURATION
-========================================= */
-
-const PREVIEW_W = 240;
-const EDGE = 12;
-const GAP = 14;
-
-const active = ref(null);
-
-const pos = ref({
-  left: 0,
-  top: 0,
-  bottom: 0,
-  arrow: PREVIEW_W / 2,
-  placement: "top",
-});
-
-let hideTimer = null;
-let lastPointer = "mouse";
-
-/* =========================================
-   ACTIVE ITEM
-========================================= */
-
-const keyOf = (row, i) => `${row}-${i}`;
-
-const isActive = (row, i) => active.value?.key === keyOf(row, i);
-
-/* =========================================
-   PREVIEW POSITION
-========================================= */
-
-const previewStyle = computed(() => ({
-  left: pos.value.left + "px",
-
-  ...(pos.value.placement === "top"
-    ? { bottom: pos.value.bottom + "px" }
-    : { top: pos.value.top + "px" }),
-
-  "--mq-shift": pos.value.placement === "top" ? "8px" : "-8px",
-}));
-
-/* =========================================
-   SHOW PREVIEW
-========================================= */
-
-function show(el, item, row, i) {
-  clearTimeout(hideTimer);
-
-  if (!el || !import.meta.client) return;
-
-  const r = el.getBoundingClientRect();
-
-  const cx = r.left + r.width / 2;
-
-  const left = Math.min(
-    Math.max(cx - PREVIEW_W / 2, EDGE),
-    window.innerWidth - PREVIEW_W - EDGE,
-  );
-
-  const arrow = Math.min(Math.max(cx - left, 22), PREVIEW_W - 22);
-}
-
-/* =========================================
-   HIDE PREVIEW
-========================================= */
-
-function hide() {
-  clearTimeout(hideTimer);
-  active.value = null;
-}
-
-/* =========================================
-   DELAYED HIDE
-========================================= */
-
-function hideSoon() {
-  clearTimeout(hideTimer);
-  hideTimer = setTimeout(hide, 120);
-}
-
-/* =========================================
-   POINTER EVENTS
-========================================= */
-
-function onEnter(e, item, row, i) {
-  if (e.pointerType === "mouse") {
-    show(e.currentTarget, item, row, i);
-  }
-}
-
-function onLeave(e) {
-  if (e.pointerType === "mouse") {
-    hideSoon();
-  }
-}
-
-/* =========================================
-   KEYBOARD FOCUS
-========================================= */
-
-function onFocus(e, item, row, i) {
-  if (e.currentTarget.matches(":focus-visible")) {
-    show(e.currentTarget, item, row, i);
-  }
-}
-
-/* =========================================
-   CLICK OUTSIDE
-========================================= */
-
-function onDocPointerDown(e) {
-  if (!e.target.closest?.(".mq-pill")) {
-    hide();
-  }
-}
-
-/* =========================================
-   ESCAPE KEY
-========================================= */
-
-function onKey(e) {
-  if (e.key === "Escape") {
-    hide();
-  }
-}
-
-/* =========================================
-   LIFECYCLE
-========================================= */
-
-onMounted(() => {
-  document.addEventListener("pointerdown", onDocPointerDown);
-
-  document.addEventListener("keydown", onKey);
-
-  window.addEventListener("scroll", hide, { passive: true });
-
-  window.addEventListener("resize", hide);
-});
-
-onBeforeUnmount(() => {
-  clearTimeout(hideTimer);
-
-  document.removeEventListener("pointerdown", onDocPointerDown);
-
-  document.removeEventListener("keydown", onKey);
-
-  window.removeEventListener("scroll", hide);
-
-  window.removeEventListener("resize", hide);
-});
-</script>
 
 <style scoped>
 /* =========================================

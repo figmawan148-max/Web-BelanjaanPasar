@@ -119,7 +119,6 @@
             alt=""
             class="h-[18px] w-[18px] brightness-0 invert"
           />
-
           <span class="hidden sm:inline">Download Disini</span>
         </a>
 
@@ -234,9 +233,8 @@ const closeMenu = () => {
 const links = [
   { label: "Produk", href: "/#produk" },
   { label: "Keunggulan", href: "/#keunggulan" },
-  { label: "Layanan", href: "/#layanan" },
   { label: "Cara Pesan", href: "/#cara-pesan" },
   { label: "Tentang Kami", href: "/#tentang-kami" },
-  { label: "Lokasi & Kontak", href: "/#kontak" },
+  { label: "FAQ", href: "/#faq" },
 ];
 </script>
