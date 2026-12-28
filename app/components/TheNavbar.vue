@@ -1,7 +1,10 @@
 
 <template>
   <header
-    class="sticky top-4 z-50 w-full px-4 md:top-5 md:px-8"
+    :class="[
+      'fixed left-0 right-0 z-50 w-full px-4',
+      isSmartBannerVisible ? 'top-[25px]' : 'top-4',
+    ]"
     @keydown.esc="closeMenu"
   >
     <!-- Main Navbar -->
@@ -16,18 +19,12 @@
         @click="closeMenu"
       >
         <span
-          class="flex h-9 w-9 items-center justify-center rounded-full from-[#E6F8ED] transition-transform duration-300 group-hover:scale-110"
+          class="flex h-9 w-9 items-center justify-center transition-transform duration-300 group-hover:scale-110"
         >
-          <img
-            src="/icons/logo.svg"
-            alt=""
-            class="h-5 w-6"
-          />
+          <img src="/icons/logo.svg" alt="" class="h-5 w-6" />
         </span>
 
-        <span
-          class="font-['Nunito'] text-[16px] font-extrabold text-[#131b2e]"
-        >
+        <span class="font-['Plus_Jakarta_Sans'] text-[16px] font-extrabold text-[#131b2e]">
           Belanjaan Pasar
         </span>
       </a>
@@ -41,6 +38,7 @@
           v-for="link in links"
           :key="link.label"
           :href="link.href"
+          @click="closeMenu"
           class="group relative rounded-full px-4 py-2 text-[14px] font-semibold text-[#131b2e]/75 transition-colors duration-200 hover:text-[#131b2e]"
         >
           {{ link.label }}
@@ -53,14 +51,15 @@
 
       <!-- Right Action -->
       <div class="flex items-center gap-2">
-
         <!-- Hamburger Button (Mobile) -->
         <button
           type="button"
           @click="toggleMenu"
           :aria-expanded="isMenuOpen"
           aria-controls="mobile-navigation"
-          :aria-label="isMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
+          :aria-label="
+            isMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+          "
           class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#131b2e] transition-colors duration-200 hover:bg-[#E6F8ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1faf38] lg:hidden"
         >
           <!-- Hamburger Icon -->
@@ -72,6 +71,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -89,6 +89,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -98,11 +99,37 @@
           </svg>
         </button>
 
-        <!-- Download Button -->
+        <!-- =====================================
+             DOWNLOAD BUTTON
+             GOOGLE PLAY STORE
+        ====================================== -->
+
+        <!-- Aplikasi tersedia -->
         <a
-          href="#"
-          aria-label="Download Aplikasi Belanjaan Pasar"
+          v-if="appAvailable"
+          :href="googlePlayUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Download Aplikasi Belanjaan Pasar di Google Play Store"
           class="group flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#137a32] to-[#00652c] px-3 py-[10px] text-[13.5px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(19,122,50,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-6px_rgba(19,122,50,0.6)] sm:px-5"
+          @click="closeMenu"
+        >
+          <img
+            src="/icons/icon-download.svg"
+            alt=""
+            class="h-[18px] w-[18px] brightness-0 invert"
+          />
+          <span class="hidden sm:inline">Download Disini</span>
+        </a>
+
+        <!-- Aplikasi belum tersedia -->
+        <button
+          v-else
+          type="button"
+          disabled
+          aria-label="Aplikasi Belanjaan Pasar segera hadir"
+          title="Aplikasi Belanjaan Pasar segera hadir"
+          class="flex cursor-not-allowed items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#137a32] to-[#00652c] px-3 py-[10px] text-[13.5px] font-bold text-white opacity-75 shadow-[0_8px_20px_-6px_rgba(19,122,50,0.3)] sm:px-5"
         >
           <img
             src="/icons/icon-download.svg"
@@ -110,11 +137,8 @@
             class="h-[18px] w-[18px] brightness-0 invert"
           />
 
-          <span class="hidden sm:inline">
-            Download Aplikasi Segera
-          </span>
-        </a>
-
+          <span class="hidden sm:inline">Aplikasi Segera Hadir</span>
+        </button>
       </div>
     </div>
 
@@ -150,6 +174,7 @@
             viewBox="0 0 24 24"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -160,29 +185,56 @@
         </a>
       </nav>
     </Transition>
-
   </header>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const isMenuOpen = ref(false)
+import {
+  GOOGLE_PLAY_URL,
+  isAppAvailable,
+} from "~/utils/app-links";
+
+// =====================================
+// GOOGLE PLAY STORE
+// =====================================
+
+const appAvailable = isAppAvailable;
+const googlePlayUrl = GOOGLE_PLAY_URL;
+
+// =====================================
+// SMART APP BANNER STATE
+// =====================================
+
+const isSmartBannerVisible = useState(
+  "smart-app-banner-visible-v2",
+  () => true,
+);
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
+const isMenuOpen = ref(false);
 
 const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
-}
+  isMenuOpen.value = !isMenuOpen.value;
+};
 
 const closeMenu = () => {
-  isMenuOpen.value = false
-}
+  isMenuOpen.value = false;
+};
+
+// =====================================
+// NAVIGATION LINKS
+// =====================================
 
 const links = [
-  { label: 'Produk', href: '#produk' },
-  { label: 'Keunggulan', href: '#keunggulan' },
-  { label: 'Layanan', href: '#layanan' },
-  { label: 'Cara Pesan', href: '#cara-pesan' },
-  { label: 'Tentang Kami', href: '#tentang-kami' },
-  { label: 'Lokasi & Kontak', href: '#kontak' },
-]
+  { label: "Produk", href: "/#produk" },
+  { label: "Keunggulan", href: "/#keunggulan" },
+  { label: "Cara Pesan", href: "/#cara-pesan" },
+  { label: "Tentang Kami", href: "/#tentang-kami" },
+  { label: "FAQ", href: "/#faq" },
+];
 </script>

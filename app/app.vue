@@ -3,14 +3,13 @@
     <TheNavbar />
     <TheHero />
     <TheMarquee />
-    <TheTrustStrip />
     <TheProducts />
     <TheFeatures />
     <TheServices />
     <TheHowToOrder />
     <ThePromo />
     <TheAbout />
-    <TheTestimonials />
+    <TheFaq />
     <TheContact />
     <TheFooter />
   </div>
