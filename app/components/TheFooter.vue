@@ -75,7 +75,7 @@ const socials = [
   {
     name: "WhatsApp",
     href: whatsappLink,
-    icon: "/icons/icon-Whatsapp.svg",
+    icon: "/icons/icon-whatsapp.svg",
   },
   {
     name: "Instagram",
