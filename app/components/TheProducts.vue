@@ -1,10 +1,6 @@
-
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from "vue";
-import {
-  GOOGLE_PLAY_URL,
-  isAppAvailable,
-} from "~/utils/app-links";
+import { GOOGLE_PLAY_URL, isAppAvailable } from "~/utils/app-links";
 
 // =========================================
 // APP LINK
@@ -217,8 +213,7 @@ const startAutoplay = () => {
   if (isHovered || categories.length <= 1) return;
 
   autoplayTimer = setInterval(() => {
-    activeSlide.value =
-      (activeSlide.value + 1) % categories.length;
+    activeSlide.value = (activeSlide.value + 1) % categories.length;
   }, AUTOPLAY_DELAY);
 };
 
@@ -241,16 +236,14 @@ const restartAutoplay = () => {
 // =========================================
 
 const nextSlide = () => {
-  activeSlide.value =
-    (activeSlide.value + 1) % categories.length;
+  activeSlide.value = (activeSlide.value + 1) % categories.length;
 
   restartAutoplay();
 };
 
 const prevSlide = () => {
   activeSlide.value =
-    (activeSlide.value - 1 + categories.length) %
-    categories.length;
+    (activeSlide.value - 1 + categories.length) % categories.length;
 
   restartAutoplay();
 };
@@ -270,15 +263,13 @@ const goToSlide = (index) => {
 watch(
   () => categoryNavigation.value.requestId,
   () => {
-    const requestedCategory =
-      categoryNavigation.value.category;
+    const requestedCategory = categoryNavigation.value.category;
 
     if (!requestedCategory) return;
 
     const targetIndex = categories.findIndex(
       (category) =>
-        category.label.toLowerCase() ===
-        requestedCategory.toLowerCase(),
+        category.label.toLowerCase() === requestedCategory.toLowerCase(),
     );
 
     if (targetIndex === -1) return;
@@ -460,9 +451,6 @@ onBeforeUnmount(() => {
                     <span class="h-px w-8 bg-[#a9e6b6]/70"></span>
 
                     Kategori
-                    {{ String(index + 1).padStart(2, "0") }}
-                    /
-                    {{ String(categories.length).padStart(2, "0") }}
                   </p>
 
                   <h3
@@ -495,9 +483,7 @@ onBeforeUnmount(() => {
                       aria-label="Lihat semua produk di aplikasi Belanjaan Pasar"
                       class="group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#1faf38]/50 bg-[#1faf38]/20 px-5 py-3 text-[13px] font-bold text-[#a9e6b6] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#a9e6b6] hover:bg-[#1faf38]/35 hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(31,175,56,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9e6b6] sm:text-[14px]"
                     >
-                      <span>
-                        Lihat Semua Produk di Aplikasi
-                      </span>
+                      <span> Lihat Semua Produk di Aplikasi </span>
 
                       <span
                         aria-hidden="true"
@@ -516,9 +502,7 @@ onBeforeUnmount(() => {
                       title="Aplikasi Belanjaan Pasar segera hadir"
                       class="inline-flex min-h-12 cursor-not-allowed items-center gap-3 rounded-full border border-[#1faf38]/50 bg-[#1faf38]/20 px-5 py-3 text-[13px] font-bold text-[#a9e6b6] opacity-75 backdrop-blur-md sm:text-[14px]"
                     >
-                      <span>
-                        Lihat Semua Produk di Aplikasi
-                      </span>
+                      <span> Lihat Semua Produk di Aplikasi </span>
 
                       <span
                         aria-hidden="true"
@@ -589,9 +573,7 @@ onBeforeUnmount(() => {
               :key="`dot-${category.label}`"
               type="button"
               :aria-label="`Buka kategori ${index + 1}: ${category.label}`"
-              :aria-current="
-                activeSlide === index ? 'true' : undefined
-              "
+              :aria-current="activeSlide === index ? 'true' : undefined"
               class="h-[7px] rounded-full transition-all duration-[350ms] ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9e6b6]"
               :class="
                 activeSlide === index

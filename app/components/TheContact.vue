@@ -220,8 +220,8 @@ import { ref } from "vue";
 // NOMOR KONTAK TOKO
 // =====================================
 
-const phoneDisplay = "0889 0118 7261";
-const phoneRaw = "088901187261";
+const phoneDisplay = "0896 71 474747";
+const phoneRaw = "089671474747";
 
 // Format nomor internasional untuk WhatsApp
 const phoneInternational = `62${phoneRaw.slice(1)}`;

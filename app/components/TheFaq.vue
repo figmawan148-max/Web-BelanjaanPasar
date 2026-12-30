@@ -5,7 +5,7 @@ import { computed, ref } from "vue";
    WHATSAPP CONFIGURATION
    ========================================= */
 
-const WHATSAPP_NUMBER = "6288901187261";
+const WHATSAPP_NUMBER = "6289671474747";
 
 const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Halo Belanjaan Pasar, saya ingin bertanya.",

@@ -54,7 +54,7 @@ const serviceLinks = [
 const contacts = [
   {
     label: "WhatsApp",
-    value: "0889 0118 7261",
+    value: "0896 71 474747",
   },
   {
     label: "Lokasi",
