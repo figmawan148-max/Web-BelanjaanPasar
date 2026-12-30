@@ -153,7 +153,7 @@
               <span
                 class="flex h-9 w-9 items-center justify-center rounded-full"
               >
-                <img src="/icons/icon-Whatsapp.svg" alt="" />
+                <img src="/icons/icon-whatsapp.svg" alt="" />
               </span>
 
               <span class="text-xs font-bold text-[#131B2E]"> WhatsApp </span>
